@@ -10,6 +10,8 @@ const PUBLIC_ROOT_FILES = new Set([
   '/index.html',
   '/styles.css',
   '/site.js',
+  '/demo.mjs',
+  '/demo-model.mjs',
   '/favicon.svg',
   '/favicon.png',
   '/robots.txt',

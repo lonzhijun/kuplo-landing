@@ -38,7 +38,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=product-demo-20261130" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -140,7 +140,7 @@
             <figcaption>你专心做品牌。</figcaption>
           </figure>
           <button
-            class="montage-app"
+            class="montage-app native-shot"
             type="button"
             data-zoom-src="images/01-home-new-task.webp"
             data-zoom-caption="Kuplo macOS 真实界面：一句话发起任务"
@@ -173,203 +173,177 @@
         </div>
       </section>
       <section class="feature-section" id="creators">
-        <div class="container feature-split">
-          <div class="feature-copy">
-            <p class="section-label">发现创作者</p>
-            <h2>找到对的人。<br />然后，聊起来。</h2>
-            <p class="section-body">
-              说出城市、领域和粉丝范围。Kuplo
-              整理候选名单、找出联系方式，再把合适的人接到下一次对话里。
-            </p>
-
-            <ul class="feature-points">
-              <li>
-                <strong>说条件，不用填一堆筛选框</strong>
-                <span
-                  >按平台、地区、领域和粉丝数区间快速建立候选库与短名单。</span
-                >
-              </li>
-              <li>
-                <strong>从找人，到第一句邀约</strong>
-                <span
-                  >覆盖发现创作者、评估合作匹配度、起草私信邀约与准备邮件邀约。</span
-                >
-              </li>
-              <li>
-                <strong>上次聊到哪，这次接着聊</strong>
-                <span
-                  >每个候选人的历史沟通与跟进节点留在本地，下次打开直接续上。</span
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="demo-stage demo-stage-mist">
-            <div class="app-mock">
-              <div class="mock-topbar">
-                <div class="mock-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="mock-search-bar">
-                  <span>墨尔本美食博主 · 粉丝 1 万–10 万 · 优先有邮箱</span>
-                </div>
-              </div>
-
-              <div class="mock-filter-bar">
-                <div
-                  class="mock-seg"
-                  role="tablist"
-                  aria-label="筛选创作者列表"
-                >
-                  <button
-                    class="mock-seg-btn is-active"
-                    type="button"
-                    role="tab"
-                    aria-selected="true"
-                    data-creator-filter="all"
-                  >
-                    全部 <span class="num-count" id="count-all">6</span>
-                  </button>
-                  <button
-                    class="mock-seg-btn"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    data-creator-filter="email"
-                  >
-                    有邮箱 <span class="num-count" id="count-email">5</span>
-                  </button>
-                  <button
-                    class="mock-seg-btn"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    data-creator-filter="shortlist"
-                  >
-                    短名单 <span class="num-count" id="count-shortlist">3</span>
-                  </button>
-                </div>
-                <span class="mock-meta-hint">交互演示 · 试着添加短名单</span>
-              </div>
-
-              <div
-                class="creator-table"
-                id="creator-table"
-                role="region"
-                aria-live="polite"
-              ></div>
+        <div class="container">
+          <div class="demo-intro">
+            <div>
+              <p class="section-label">发现、审核，再联系</p>
+              <h2>一份名单。<br />还要接得上下文。</h2>
             </div>
+            <p>
+              Kuplo 会保留主页资料和来源，未知的信息不补写。<br />审核过的人，再选收件箱、写邀约，继续往前走。
+            </p>
           </div>
+          <div class="demo-notice">
+            <span>试着完成一次合作准备</span
+            ><span>示例数据 · 不搜索或联系真实账号</span
+            ><button type="button" id="demo-reset">重新体验</button>
+          </div>
+          <div class="demo-task">
+            <p class="demo-overline">任务示例</p>
+            <p>
+              找墨尔本的美食创作者，粉丝 1 万–10
+              万。先审核资料，再准备到店体验邀约。
+            </p>
+          </div>
+          <div class="demo-toolbar">
+            <div class="demo-filters" role="group" aria-label="筛选演示名单">
+              <button type="button" data-demo-filter="all" aria-pressed="true">
+                全部 <span id="demo-count-all">3</span></button
+              ><button
+                type="button"
+                data-demo-filter="email"
+                aria-pressed="false"
+              >
+                有邮箱 <span id="demo-count-email">1</span></button
+              ><button
+                type="button"
+                data-demo-filter="shortlist"
+                aria-pressed="false"
+              >
+                短名单 <span id="demo-count-shortlist">0</span>
+              </button>
+            </div>
+            <button type="button" id="demo-export" disabled>
+              下载短名单 CSV
+            </button>
+          </div>
+          <div class="creator-workspace">
+            <div class="creator-list">
+              <div class="creator-list-head">
+                <span>创作者 / 地区</span><span>粉丝</span><span>审核</span>
+              </div>
+              <div id="demo-creators"></div>
+              <p class="demo-small" id="demo-result-count"></p>
+            </div>
+            <aside
+              class="creator-review"
+              id="demo-review"
+              aria-label="创作者资料审核"
+            ></aside>
+          </div>
+          <div class="delivery-form">
+            <div>
+              <h3>接下来，准备邀约。</h3>
+              <p>
+                只使用你给出的品牌事实。先生成可编辑草稿，再核对联系人和对应收件箱。
+              </p>
+            </div>
+            <form id="demo-compose">
+              <div class="demo-facts">
+                <label
+                  >品牌名称<input
+                    name="brand"
+                    id="demo-brand"
+                    value="示例品牌"
+                    maxlength="80"
+                    required /></label
+                ><label
+                  >合作方式<input
+                    name="offer"
+                    id="demo-offer"
+                    value="到店体验"
+                    maxlength="160"
+                    required
+                /></label>
+              </div>
+              <div class="demo-form-actions">
+                <button
+                  class="demo-primary"
+                  type="submit"
+                  id="demo-compose-button"
+                  disabled
+                >
+                  为已审核对象起草邀约
+                </button>
+                <p id="demo-selection" class="demo-small">
+                  先审核并通过一位创作者
+                </p>
+              </div>
+            </form>
+          </div>
+          <div id="demo-drafts" class="draft-delivery" hidden></div>
+          <p
+            class="demo-feedback"
+            id="demo-feedback"
+            role="status"
+            aria-live="polite"
+          >
+            先点「审核资料」，看看一份结果应该保留哪些依据。
+          </p>
         </div>
       </section>
-      <section class="feature-section feature-section-tint" id="duty">
+      <section class="feature-section duty-section" id="duty">
         <div class="container">
-          <div class="section-header-center">
-            <p class="section-label">私信值班与剧本</p>
-            <h2>让对话往前走。<br /><span>把分寸留在手里。</span></h2>
-            <p class="section-body">
-              回复询问、确认寄样、跟进未回消息，按你设好的剧本往前走。<br />遇到超出预算或约定的事，就停下来，等你决定。
+          <div class="demo-intro">
+            <div>
+              <p class="section-label">私信值班</p>
+              <h2>每条回复，<br /><span>有进展，有分寸。</span></h2>
+            </div>
+            <p>
+              值班长看收件箱，工位准备回复。<br />超出剧本就交给你，发送结果不确定就先停下来核对。
             </p>
           </div>
-          <div class="inbox-workbench">
-            <aside
-              class="inbox-threads"
-              role="tablist"
-              aria-label="选择演示私信对话"
-            >
-              <div class="inbox-col-head">
-                <span>值班对话示例</span>
-                <span class="inbox-head-sub">交互演示</span>
-              </div>
-
-              <button
-                class="thread-btn is-active"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-thread="chloe"
-              >
-                <div class="thread-top">
-                  <strong>Chloe Lin</strong>
-                  <span class="thread-time">2 分钟前</span>
-                </div>
-                <p class="thread-preview">
-                  新品体验需要自己付邮费吗？我下周三刚好有空拍。
-                </p>
-                <span class="thread-state state-auto"
-                  >按剧本自动推进 · 阶段 3/4</span
-                >
-              </button>
-
-              <button
-                class="thread-btn"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-thread="marcus"
-              >
-                <div class="thread-top">
-                  <strong>Marcus Vance</strong>
-                  <span class="thread-time">3 天前</span>
-                </div>
-                <p class="thread-preview">
-                  首次邀约已读未回，已按值班设置备好轻声跟进草稿。
-                </p>
-                <span class="thread-state state-follow"
-                  >沉默自动跟进 · 草稿已就绪</span
-                >
-              </button>
-
-              <button
-                class="thread-btn"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-thread="hannah"
-              >
-                <div class="thread-top">
-                  <strong>Hannah Wu</strong>
-                  <span class="thread-time">刚刚</span>
-                </div>
-                <p class="thread-preview">
-                  图文 + Reels 打包报价 $1,200 AUD，不接纯置换哦。
-                </p>
-                <span class="thread-state state-handoff"
-                  >需要你处理 · 超出剧本预算</span
-                >
-              </button>
-            </aside>
-
+          <div class="demo-notice">
+            <span>按产品流程走一遍</span><span>情景演示 · 不连接社交账号</span>
+          </div>
+          <div class="duty-layout">
             <div
-              class="inbox-detail"
-              id="inbox-detail"
+              class="duty-scenarios"
+              role="group"
+              aria-label="选择值班演示情景"
+            >
+              <button type="button" data-duty-case="reply" aria-pressed="true">
+                <strong>回复准备好了</strong
+                ><span>有知识依据，进入待发</span></button
+              ><button
+                type="button"
+                data-duty-case="budget"
+                aria-pressed="false"
+              >
+                <strong>报价超出约定</strong><span>暂停，等你决定</span></button
+              ><button
+                type="button"
+                data-duty-case="check"
+                aria-pressed="false"
+              >
+                <strong>发送结果不确定</strong><span>核对前不重发</span>
+              </button>
+            </div>
+            <div class="duty-detail" id="duty-detail"></div>
+          </div>
+          <div class="duty-outbox">
+            <div class="outbox-heading">
+              <h3>待发队列</h3>
+              <p class="demo-small">
+                队列演示不会触发真实发送；取消后保留任务记录。
+              </p>
+            </div>
+            <div
+              id="demo-outbox"
+              role="region"
+              aria-label="演示待发队列"
               aria-live="polite"
             ></div>
           </div>
-          <div class="playbook-strip">
-            <div class="playbook-item">
-              <h3>目标与阶段</h3>
-              <p>
-                写明总目标和推进顺序，每次回复都往下一阶段迈一步，不再从零组织语言。
-              </p>
-            </div>
-            <div class="playbook-item">
-              <h3>场景剧本</h3>
-              <p>
-                为问报价、约寄样、改档期、沉默未回等高频场景设好标准动作，改完下一条即生效。
-              </p>
-            </div>
-            <div class="playbook-item">
-              <h3>说话风格</h3>
-              <p>
-                保持你们团队真实的措辞与分寸，避免生硬群发腔，也能随时交给值班助手代改。
-              </p>
-            </div>
-            <div class="playbook-item">
-              <h3>多工位值班设置</h3>
-              <p>
-                自由指定回复范围（所有私信或只回指定对象）、并行工位数量与对方不回时自动跟进。
-              </p>
-            </div>
+          <div class="duty-footnote">
+            <p>
+              <strong>进入队列 ≠ 已联系</strong
+              ><span>只有确认发送成功，产品才会更新联系状态。</span>
+            </p>
+            <p>
+              <strong>档案接着留</strong
+              ><span>摘要、推进阶段、已确认事实与关联任务，都能继续查看。</span>
+            </p>
           </div>
         </div>
       </section>
@@ -437,7 +411,7 @@
             </button>
           </div>
           <button
-            class="desktop-window"
+            class="desktop-window native-shot"
             id="hero-window-zoom"
             type="button"
             aria-label="点击全屏查看 Kuplo 实机界面"
@@ -458,89 +432,62 @@
         </div>
       </section>
       <section class="feature-section" id="workspace">
-        <div class="container">
-          <div class="duo-grid">
-            <div class="duo-block">
-              <div class="duo-visual-backdrop">
-                <img
-                  class="duo-backdrop-img"
-                  src="src/assets/images/studio_stone_surface_1796040829839.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  referrerpolicy="no-referrer"
-                />
-                <div
-                  class="duo-shot"
-                  data-zoom-src="images/02-home-work-browser.webp"
-                  data-zoom-caption="工作浏览器面板：直接调用你本机已装好的 Chrome 或 Edge，密码与登录态留在原网站"
-                >
-                  <img
-                    src="images/02-home-work-browser.webp"
-                    alt="Kuplo 工作浏览器面板，显示已找到本机 Chrome"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-              </div>
-              <div class="duo-copy">
-                <p class="section-label">工作浏览器</p>
-                <h3>浏览器，<br />还是你熟悉的那个。</h3>
-                <p>
-                  直接使用本机 Chrome、Edge 或 Chromium
-                  的登录状态。助手做了什么，看得见；需要登录或验证时，由你在原网页完成。
-                </p>
-              </div>
+        <div class="container duo-grid">
+          <div class="duo-block">
+            <button
+              class="native-shot workspace-shot"
+              type="button"
+              data-zoom-src="images/02-home-work-browser.webp"
+              data-zoom-caption="Kuplo 工作浏览器真实界面"
+            >
+              <img
+                src="images/02-home-work-browser.webp"
+                alt="Kuplo 的工作浏览器面板"
+                width="1800"
+                height="1082"
+                loading="lazy"
+              />
+            </button>
+            <div class="duo-copy">
+              <p class="section-label">工作浏览器</p>
+              <h3>浏览器，<br />还是你熟悉的那个。</h3>
+              <p>
+                使用本机 Chrome、Edge 或
+                Chromium。操作过程看得见；遇到登录或网页验证，助手停下来，由你接管，处理后再交还。
+              </p>
             </div>
-            <div class="duo-block">
-              <div class="kb-stage">
-                <div class="kb-window">
-                  <div
-                    class="kb-sidebar"
-                    role="tablist"
-                    aria-label="浏览本机知识库文档"
-                  >
-                    <div class="kb-side-title">本机项目文档</div>
-                    <button
-                      class="kb-doc-btn is-active"
-                      type="button"
-                      role="tab"
-                      aria-selected="true"
-                      data-kb-doc="gifting"
-                    >
-                      <span class="kb-doc-name">新品寄样权益.md</span>
-                      <span class="kb-doc-meta">知识文档</span>
-                    </button>
-                    <button
-                      class="kb-doc-btn"
-                      type="button"
-                      role="tab"
-                      aria-selected="false"
-                      data-kb-doc="budget"
-                    >
-                      <span class="kb-doc-name">合作报价底线.md</span>
-                      <span class="kb-doc-meta">回复规则</span>
-                    </button>
-                    <button
-                      class="kb-doc-btn"
-                      type="button"
-                      role="tab"
-                      aria-selected="false"
-                      data-kb-doc="voice"
-                    >
-                      <span class="kb-doc-name">品牌说话风格.md</span>
-                      <span class="kb-doc-meta">回复规则</span>
-                    </button>
-                  </div>
-                  <div class="kb-editor" id="kb-editor"></div>
-                </div>
+          </div>
+          <div class="duo-block">
+            <div class="knowledge-demo">
+              <div
+                class="knowledge-tabs"
+                role="group"
+                aria-label="浏览演示知识与规则"
+              >
+                <button type="button" data-demo-doc="facts" aria-pressed="true">
+                  品牌资料</button
+                ><button
+                  type="button"
+                  data-demo-doc="limits"
+                  aria-pressed="false"
+                >
+                  合作底线</button
+                ><button
+                  type="button"
+                  data-demo-doc="voice"
+                  aria-pressed="false"
+                >
+                  说话风格
+                </button>
               </div>
-              <div class="duo-copy">
-                <p class="section-label">本地知识库</p>
-                <h3>有据可依。<br />有话好好说。</h3>
-                <p>
-                  产品介绍、寄样规则、合作条件，放进本机知识库。每次邀约和回复，都从你确认过的资料出发。
-                </p>
-              </div>
+              <article id="demo-document" aria-live="polite"></article>
+            </div>
+            <div class="duo-copy">
+              <p class="section-label">知识与剧本</p>
+              <h3>用你给的事实。<br />按你定的方式。</h3>
+              <p>
+                品牌事实放进知识库，目标、阶段和说话风格写进剧本。资料不足就先补齐，不能凭空承诺价格、赠品或档期。
+              </p>
             </div>
           </div>
         </div>
@@ -781,6 +728,7 @@
       </div>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=product-demo-20261130"></script>
+    <script type="module" src="demo.mjs?v=product-demo-20261130"></script>
   </body>
 </html>
