@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>私信交给 Kuplo，时间留给你</title>
+<title>Kuplo · 自动把私信推进到结果的 AI Agent</title>
 <meta name="description" content="Kuplo 是住在你 Mac 上的私信同事。它用你已经登录的浏览器找人、发邀约、回私信、跟进没回的人，照你写的剧本办事，拿不准的原样交回给你。" />
 <link rel="canonical" href="https://kuplo.app/" />
 <meta name="theme-color" content="#FFFFFF" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://kuplo.app/" />
-<meta property="og:title" content="私信交给 Kuplo，时间留给你" />
+<meta property="og:title" content="Kuplo · 自动把私信推进到结果的 AI Agent" />
 <meta property="og:description" content="住在你 Mac 上的私信同事。照你的剧本回复、跟进，拿不准的交回给你。" />
 <meta property="og:image" content="https://kuplo.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -25,6 +25,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 
+<script>
+(() => {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    const saved = localStorage.getItem("kuplo-lang");
+    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "zh";
+    const pick = (v) => (v && /^zh/i.test(v) ? "zh" : v && /^en/i.test(v) ? "en" : null);
+    const lang = pick(q) || pick(saved) || (/^zh/i.test(nav) ? "zh" : "en");
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+    document.documentElement.dataset.lang = lang;
+  } catch (_e) {}
+})();
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,39 +49,42 @@
   "processorRequirements": "Apple Silicon",
   "url": "https://kuplo.app/",
   "description": "住在 Mac 上的私信助手。用已经登录的浏览器找人、发邀约、回私信、跟进，照剧本办事，拿不准的交回给用户。",
-  "inLanguage": "zh-CN"
+  "inLanguage": ["zh-CN", "en"]
 }
 </script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main" data-i18n="skip">跳到正文</a>
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="brand" href="./" aria-label="Kuplo 首页">
+    <a class="brand" href="./" aria-label="Kuplo 首页" data-i18n-aria="brand_home">
       <img src="assets/kuplo-mark.svg" width="28" height="31" alt="" />
       <span>Kuplo</span>
     </a>
-    <nav class="nav-links" aria-label="主导航">
-      <a href="#day">它的一天</a>
-      <a href="#night">夜班</a>
-      <a href="#playbook">剧本</a>
-      <a href="#handoff">交还给你</a>
-      <a href="#local">本机</a>
-      <a href="#faq">问答</a>
+    <nav class="nav-links" aria-label="主导航" data-i18n-aria="nav_main">
+      <a href="#day" data-i18n="nav_day">它的一天</a>
+      <a href="#night" data-i18n="nav_night">夜班</a>
+      <a href="#playbook" data-i18n="nav_playbook">剧本</a>
+      <a href="#handoff" data-i18n="nav_handoff">交还给你</a>
+      <a href="#local" data-i18n="nav_local">本机</a>
+      <a href="#faq" data-i18n="nav_faq">问答</a>
     </nav>
-    <a class="btn btn-dark btn-sm" href="https://github.com/lonzhijun/kuplo-landing/releases">下载 Mac 版</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="打开菜单">
-      <span></span><span></span>
-    </button>
+    <div class="nav-actions">
+      <button class="lang-btn" type="button" id="lang-toggle" aria-label="Switch to English">EN</button>
+      <a class="btn btn-dark btn-sm" href="https://github.com/lonzhijun/kuplo-landing/releases" data-i18n="cta_download">下载 Mac 版</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
-  <nav class="mnav" id="mnav" aria-label="移动端导航" hidden>
-    <a href="#day">它的一天</a>
-    <a href="#night">夜班</a>
-    <a href="#playbook">剧本</a>
-    <a href="#handoff">交还给你</a>
-    <a href="#local">本机</a>
-    <a href="#faq">问答</a>
+  <nav class="mnav" id="mnav" aria-label="移动端导航" data-i18n-aria="nav_mobile" hidden>
+    <a href="#day" data-i18n="nav_day">它的一天</a>
+    <a href="#night" data-i18n="nav_night">夜班</a>
+    <a href="#playbook" data-i18n="nav_playbook">剧本</a>
+    <a href="#handoff" data-i18n="nav_handoff">交还给你</a>
+    <a href="#local" data-i18n="nav_local">本机</a>
+    <a href="#faq" data-i18n="nav_faq">问答</a>
   </nav>
 </header>
 
@@ -76,34 +93,35 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-copy">
-      <h1 class="display">私信交给 Kuplo<span class="punct">，</span><br />时间<span class="scribble">留给你<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16c38-9 86-12 128-8 30 3 56 6 84-2" /></svg></span><span class="punct">。</span></h1>
-      <p class="lede">Kuplo 是住在你 Mac 上的一位同事。它用你已经登录的浏览器找人、发邀约、回私信、跟进没回的人。照你写的剧本办事，拿不准的，原样交回给你。</p>
+      <h1 class="display"><span data-i18n="hero_l1">私信交给 Kuplo</span><span class="punct" data-i18n="hero_p1">，</span><br /><span data-i18n="hero_l2">时间</span><span class="scribble"><span data-i18n="hero_em">留给你</span><svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16c38-9 86-12 128-8 30 3 56 6 84-2" /></svg></span><span class="punct" data-i18n="hero_p2">。</span></h1>
+      <p class="lede" data-i18n="hero_lede">Kuplo 是住在你 Mac 上的一位同事。它用你已经登录的浏览器找人、发邀约、回私信、跟进没回的人。照你写的剧本办事，拿不准的，原样交回给你。</p>
       <div class="cta-row">
         <a class="btn btn-blue" href="https://github.com/lonzhijun/kuplo-landing/releases">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.8 2-1.7.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1zM9.6 3.6c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2.1.8 0 1.5-.4 2-1z" fill="currentColor"/></svg>
-          下载 Mac 版
+          <span data-i18n="cta_download">下载 Mac 版</span>
         </a>
       </div>
-      <p class="fine">Apple Silicon · macOS 13 及以上</p>
+      <p class="fine" data-i18n="sys_req_inline">Apple Silicon · macOS 13 及以上</p>
     </div>
 
     <div class="wrap hero-stage">
       <figure class="window reveal">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="images/app/home-light.webp" width="2160" height="1350" fetchpriority="high"
-             alt="Kuplo 首页：左侧是新任务、私信、剧本、知识库、创作者；中间写着「该休息了老大，有啥活直接扔给我」，输入框里是一句找墨尔本美食博主的任务。" />
+             alt="Kuplo 首页：左侧是新任务、私信、剧本、知识库、创作者；中间写着「该休息了老大，有啥活直接扔给我」，输入框里是一句找墨尔本美食博主的任务。"
+             data-i18n-alt="hero_img_alt" />
       </figure>
       <img class="hero-buddy" src="assets/art/lead-on.webp" width="640" height="481" alt="" aria-hidden="true" />
     </div>
 
-    <div class="wrap platforms" aria-label="适用于有网页私信的网站">
-      <span class="platforms-label">任何有网页私信的地方</span>
+    <div class="wrap platforms" aria-label="适用于有网页私信的网站" data-i18n-aria="plat_aria">
+      <span class="platforms-label" data-i18n="plat_label">任何有网页私信的地方</span>
       <ul>
         <li><img src="assets/art/instagram.svg" alt="" width="18" height="18" />Instagram</li>
-        <li><img src="assets/art/xiaohongshu.svg" alt="" width="18" height="18" />小红书</li>
+        <li><img src="assets/art/xiaohongshu.svg" alt="" width="18" height="18" /><span data-i18n="plat_xhs">小红书</span></li>
         <li><img src="assets/art/tiktok.svg" alt="" width="18" height="18" />TikTok</li>
         <li><img src="assets/art/x.svg" alt="" width="18" height="18" />X</li>
-        <li class="more">LinkedIn、论坛、客服后台…</li>
+        <li class="more" data-i18n="plat_more">LinkedIn、论坛、客服后台…</li>
       </ul>
     </div>
   </section>
@@ -112,36 +130,36 @@
   <section class="section day" id="day">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker">它的一天</p>
-        <h2 class="h2">你说一句，<br />它把剩下的跑完。</h2>
-        <p class="sec-sub">从找人到成交前的最后一句话。中间步骤它通通包揽！</p>
+        <p class="kicker" data-i18n="day_kicker">它的一天</p>
+        <h2 class="h2"><span data-i18n="day_h1">你说一句，</span><br /><span data-i18n="day_h2">它把剩下的跑完。</span></h2>
+        <p class="sec-sub" data-i18n="day_sub">从找人到成交前的最后一句话。中间步骤它通通包揽！</p>
       </header>
 
       <ol class="shift">
         <li class="reveal">
-          <div class="tile"><img src="assets/art/creators.webp" width="640" height="541" alt="Kuplo 的小人在电脑前浏览创作者头像" loading="lazy" /></div>
-          <h3>找人</h3>
-          <p>「墨尔本美食博主，粉丝 1–10 万，优先有邮箱的。」它去各平台整理候选名单，顺手找到联系方式。</p>
+          <div class="tile"><img src="assets/art/creators.webp" width="640" height="541" alt="Kuplo 的小人在电脑前浏览创作者头像" data-i18n-alt="day_1_alt" loading="lazy" /></div>
+          <h3 data-i18n="day_1_t">找人</h3>
+          <p data-i18n="day_1_p">「墨尔本美食博主，粉丝 1–10 万，优先有邮箱的。」它去各平台整理候选名单，顺手找到联系方式。</p>
         </li>
         <li class="reveal">
-          <div class="tile"><img src="assets/art/desk-working.webp" width="640" height="619" alt="小人在电脑前打字写消息" loading="lazy" /></div>
-          <h3>主动私信</h3>
-          <p>按你的品牌资料和说话风格起草邀约。一两句话，先接住对方，不是群发腔。</p>
+          <div class="tile"><img src="assets/art/desk-working.webp" width="640" height="619" alt="小人在电脑前打字写消息" data-i18n-alt="day_2_alt" loading="lazy" /></div>
+          <h3 data-i18n="day_2_t">主动私信</h3>
+          <p data-i18n="day_2_p">按你的品牌资料和说话风格起草邀约。一两句话，先接住对方，不是群发腔。</p>
         </li>
         <li class="reveal">
-          <div class="tile"><img src="assets/art/lead-on.webp" width="640" height="481" alt="小人同时看着两块屏幕上的对话" loading="lazy" /></div>
-          <h3>回私信</h3>
-          <p>问详情、约寄样、改档期。每次回复都往剧本里的下一阶段迈一步。</p>
+          <div class="tile"><img src="assets/art/lead-on.webp" width="640" height="481" alt="小人同时看着两块屏幕上的对话" data-i18n-alt="day_3_alt" loading="lazy" /></div>
+          <h3 data-i18n="day_3_t">回私信</h3>
+          <p data-i18n="day_3_p">问详情、约寄样、改档期。每次回复都往剧本里的下一阶段迈一步。</p>
         </li>
         <li class="reveal is-key">
-          <div class="tile"><img src="assets/art/lead-handoff.webp" width="640" height="481" alt="小人转身举手，示意需要你来处理" loading="lazy" /></div>
-          <h3>拿不准的，你来定。</h3>
-          <p>对方要改价、发了一段看不懂的语音？它不猜，停下这一条，把来龙去脉放进「需要你处理」。</p>
+          <div class="tile"><img src="assets/art/lead-handoff.webp" width="640" height="481" alt="小人转身举手，示意需要你来处理" data-i18n-alt="day_4_alt" loading="lazy" /></div>
+          <h3 data-i18n="day_4_t">拿不准的，你来定。</h3>
+          <p data-i18n="day_4_p">对方要改价、发了一段看不懂的语音？它不猜，停下这一条，把来龙去脉放进「需要你处理」。</p>
         </li>
         <li class="reveal">
-          <div class="tile"><img src="assets/art/follow-up.webp" width="640" height="609" alt="小人拿着清单核对电脑上的私信对话，按节奏跟进" loading="lazy" /></div>
-          <h3>跟进</h3>
-          <p>三天没回的人，换个角度轻轻再问一句。到了你定的次数上限，就停。</p>
+          <div class="tile"><img src="assets/art/follow-up.webp" width="640" height="609" alt="小人拿着清单核对电脑上的私信对话，按节奏跟进" data-i18n-alt="day_5_alt" loading="lazy" /></div>
+          <h3 data-i18n="day_5_t">跟进</h3>
+          <p data-i18n="day_5_p">三天没回的人，换个角度轻轻再问一句。到了你定的次数上限，就停。</p>
         </li>
       </ol>
     </div>
@@ -152,23 +170,24 @@
     <div class="dusk" aria-hidden="true">
       <div class="dusk-stage">
         <p class="dusk-clock">19:00</p>
-        <p class="dusk-line">天黑了，私信还在来。</p>
+        <p class="dusk-line" data-i18n="dusk_line">天黑了，私信还在来。</p>
       </div>
     </div>
     <div class="wrap night-in">
       <div class="night-copy">
-        <p class="kicker kicker-night">夜班</p>
-        <h2 class="display display-night"><span>晚上也不想错过？</span><span>让它来上夜班。</span></h2>
-        <p class="lede lede-night">今晚就把收件箱交给它。明早醒来，只看需要你的那几条。</p>
+        <p class="kicker kicker-night" data-i18n="night_kicker">夜班</p>
+        <h2 class="display display-night"><span data-i18n="night_h1">晚上也不想错过？</span><span data-i18n="night_h2">让它来上夜班。</span></h2>
+        <p class="lede lede-night" data-i18n="night_lede">今晚就把收件箱交给它。明早醒来，只看需要你的那几条。</p>
         <div class="cta-row">
-          <a class="btn btn-light" href="https://github.com/lonzhijun/kuplo-landing/releases">下载 Mac 版</a>
-          <span class="fine fine-night">Apple Silicon · macOS 13 及以上</span>
+          <a class="btn btn-light" href="https://github.com/lonzhijun/kuplo-landing/releases" data-i18n="cta_download">下载 Mac 版</a>
+          <span class="fine fine-night" data-i18n="sys_req_inline">Apple Silicon · macOS 13 及以上</span>
         </div>
       </div>
       <figure class="window window-night reveal">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="images/app/home-dark.webp" width="2160" height="1350" loading="lazy"
-             alt="Kuplo 深色模式首页，写着「准备收工了吗？夜班随时能开」。" />
+             alt="Kuplo 深色模式首页，写着「准备收工了吗？夜班随时能开」。"
+             data-i18n-alt="night_img_alt" />
       </figure>
     </div>
   </section>
@@ -177,19 +196,19 @@
   <section class="section playbook" id="playbook">
     <div class="wrap pb-grid">
       <div class="pb-copy">
-        <p class="kicker">剧本</p>
-        <h2 class="h2">照剧本办事，<br />不即兴发挥。</h2>
-        <p class="sec-sub">剧本就是几页大白话。改完，下一条私信就生效。</p>
+        <p class="kicker" data-i18n="pb_kicker">剧本</p>
+        <h2 class="h2"><span data-i18n="pb_h1">照剧本办事，</span><br /><span data-i18n="pb_h2">不即兴发挥。</span></h2>
+        <p class="sec-sub" data-i18n="pb_sub">剧本就是几页大白话。改完，下一条私信就生效。</p>
 
-        <div class="pb-tabs" role="tablist" aria-label="剧本页面">
-          <button role="tab" type="button" aria-selected="true" aria-controls="pb-shot" data-shot="images/app/playbook-goal.webp" data-alt="剧本页面的「目标与阶段」：总目标输入框，下面是四个推进阶段。">
-            <b>目标与阶段</b><span>写下总目标和推进顺序。每次回复，都往下一阶段走一步。</span>
+        <div class="pb-tabs" role="tablist" aria-label="剧本页面" data-i18n-aria="pb_tabs_aria">
+          <button role="tab" type="button" aria-selected="true" aria-controls="pb-shot" data-shot="images/app/playbook-goal.webp" data-alt-key="pb_tab1_alt" data-alt="剧本页面的「目标与阶段」：总目标输入框，下面是四个推进阶段。">
+            <b data-i18n="pb_tab1_t">目标与阶段</b><span data-i18n="pb_tab1_p">写下总目标和推进顺序。每次回复，都往下一阶段走一步。</span>
           </button>
-          <button role="tab" type="button" aria-selected="false" aria-controls="pb-shot" data-shot="images/app/playbook-scenes.webp" data-alt="剧本页面的「场景剧本」：一份「常见情况」文档，可以新建场景。">
-            <b>场景剧本</b><span>对方说什么、我们怎么做。一个场景一段话。</span>
+          <button role="tab" type="button" aria-selected="false" aria-controls="pb-shot" data-shot="images/app/playbook-scenes.webp" data-alt-key="pb_tab2_alt" data-alt="剧本页面的「场景剧本」：一份「常见情况」文档，可以新建场景。">
+            <b data-i18n="pb_tab2_t">场景剧本</b><span data-i18n="pb_tab2_p">对方说什么、我们怎么做。一个场景一段话。</span>
           </button>
-          <button role="tab" type="button" aria-selected="false" aria-controls="pb-shot" data-shot="images/app/playbook-voice.webp" data-alt="剧本页面的「说话风格」：设置身份、自称、称呼和语气，右侧是助手读到的规则。">
-            <b>说话风格</b><span>自称「我们」还是一个名字，温暖还是简洁，回复用什么语言。</span>
+          <button role="tab" type="button" aria-selected="false" aria-controls="pb-shot" data-shot="images/app/playbook-voice.webp" data-alt-key="pb_tab3_alt" data-alt="剧本页面的「说话风格」：设置身份、自称、称呼和语气，右侧是助手读到的规则。">
+            <b data-i18n="pb_tab3_t">说话风格</b><span data-i18n="pb_tab3_p">自称「我们」还是一个名字，温暖还是简洁，回复用什么语言。</span>
           </button>
         </div>
       </div>
@@ -202,19 +221,19 @@
     </div>
 
     <div class="wrap">
-      <p class="pb-sample-label">新装好就自带的「常见情况」，节选：</p>
+      <p class="pb-sample-label" data-i18n="pb_sample_label">新装好就自带的「常见情况」，节选：</p>
       <div class="pb-sample">
         <article class="reveal">
-          <h4>对方犹豫，说「我考虑一下」</h4>
-          <p>不催。给一个让决定更容易的信息，约一个合适的时间再聊。</p>
+          <h4 data-i18n="pb_s1_t">对方犹豫，说「我考虑一下」</h4>
+          <p data-i18n="pb_s1_p">不催。给一个让决定更容易的信息，约一个合适的时间再聊。</p>
         </article>
         <article class="reveal">
-          <h4>明确拒绝</h4>
-          <p>礼貌收尾，祝对方顺利，记为目标结束，不再跟进。</p>
+          <h4 data-i18n="pb_s2_t">明确拒绝</h4>
+          <p data-i18n="pb_s2_p">礼貌收尾，祝对方顺利，记为目标结束，不再跟进。</p>
         </article>
         <article class="reveal">
-          <h4>问价格、条款、时间</h4>
-          <p>知识库里有就直接答；没有就说「我确认一下再告诉你」，交给你。</p>
+          <h4 data-i18n="pb_s3_t">问价格、条款、时间</h4>
+          <p data-i18n="pb_s3_p">知识库里有就直接答；没有就说「我确认一下再告诉你」，交给你。</p>
         </article>
       </div>
     </div>
@@ -224,20 +243,20 @@
   <section class="section handoff" id="handoff">
     <div class="wrap ho-grid">
       <div class="ho-art reveal">
-        <img src="assets/art/handoff.webp" width="640" height="571" alt="小人转过身，把一张纸递给你" loading="lazy" />
+        <img src="assets/art/handoff.webp" width="640" height="571" alt="小人转过身，把一张纸递给你" data-i18n-alt="ho_img_alt" loading="lazy" />
       </div>
       <div class="ho-copy">
-        <p class="kicker">交还给你</p>
-        <h2 class="h2">拿不准的事，<br />你来一锤定音。</h2>
-        <p class="sec-sub">遇到这些情况，它不回那一条，把它放进「需要你处理」。其他对话照常进行。</p>
+        <p class="kicker" data-i18n="ho_kicker">交还给你</p>
+        <h2 class="h2"><span data-i18n="ho_h1">拿不准的事，</span><br /><span data-i18n="ho_h2">你来一锤定音。</span></h2>
+        <p class="sec-sub" data-i18n="ho_sub">遇到这些情况，它不回那一条，把它放进「需要你处理」。其他对话照常进行。</p>
         <ul class="ticks">
-          <li>你在剧本里写了「这种交给我」的</li>
-          <li>要用到知识库里没有、又关键的事实，不能编</li>
-          <li>涉及钱的实际操作：退款、赔偿、收款信息、改价</li>
-          <li>对方投诉、情绪激动</li>
-          <li>对方认真地问：「你是不是 AI？」</li>
-          <li>只有图片、语音、视频，看不懂</li>
-          <li>登录页、验证码、「确认是你本人」，从不尝试绕过</li>
+          <li data-i18n="ho_t1">你在剧本里写了「这种交给我」的</li>
+          <li data-i18n="ho_t2">要用到知识库里没有、又关键的事实，不能编</li>
+          <li data-i18n="ho_t3">涉及钱的实际操作：退款、赔偿、收款信息、改价</li>
+          <li data-i18n="ho_t4">对方投诉、情绪激动</li>
+          <li data-i18n="ho_t5">对方认真地问：「你是不是 AI？」</li>
+          <li data-i18n="ho_t6">只有图片、语音、视频，看不懂</li>
+          <li data-i18n="ho_t7">登录页、验证码、「确认是你本人」，从不尝试绕过</li>
         </ul>
       </div>
     </div>
@@ -245,9 +264,10 @@
       <figure class="window window-wide reveal">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="images/app/needs-you.webp" width="2160" height="675" loading="lazy"
-             alt="Kuplo「需要你处理」页面，写着「别担心。一切正常！」，已回复、跟进中、已达成都是 0。" />
+             alt="Kuplo「需要你处理」页面，写着「别担心。一切正常！」，已回复、跟进中、已达成都是 0。"
+             data-i18n-alt="ho_wide_alt" />
       </figure>
-      <p class="caption">没什么要你处理的时候，它长这样。</p>
+      <p class="caption" data-i18n="ho_caption">没什么要你处理的时候，它长这样。</p>
     </div>
   </section>
 
@@ -255,24 +275,24 @@
   <section class="section local" id="local">
     <div class="wrap">
       <header class="sec-head">
-        <p class="kicker">在你的 Mac 上</p>
-        <h2 class="h2">尊重您的隐私</h2>
+        <p class="kicker" data-i18n="loc_kicker">在你的 Mac 上</p>
+        <h2 class="h2" data-i18n="loc_h">尊重您的隐私</h2>
       </header>
       <div class="cards">
         <article class="card reveal">
           <div class="card-art"><img src="assets/art/all-clear.webp" width="640" height="510" alt="" loading="lazy" /></div>
-          <h3>用你已经登录的浏览器</h3>
-          <p>直接用本机的 Chrome、Edge 或 Chromium。不要你的密码，登录态留在原网站。它在做什么，打开窗口就看得见。</p>
+          <h3 data-i18n="loc_1_t">用你已经登录的浏览器</h3>
+          <p data-i18n="loc_1_p">直接用本机的 Chrome、Edge 或 Chromium。不要你的密码，登录态留在原网站。它在做什么，打开窗口就看得见。</p>
         </article>
         <article class="card reveal">
           <div class="card-art"><img src="assets/art/library.webp" width="640" height="501" alt="" loading="lazy" /></div>
-          <h3>知识库，就是几份文档</h3>
-          <p>寄样政策、报价底线、品牌介绍，写成文档放进来。回复时引用；里面没有的关键事实，它不编。</p>
+          <h3 data-i18n="loc_2_t">知识库，就是几份文档</h3>
+          <p data-i18n="loc_2_p">寄样政策、报价底线、品牌介绍，写成文档放进来。回复时引用；里面没有的关键事实，它不编。</p>
         </article>
         <article class="card reveal">
           <div class="card-art"><img src="assets/art/lead-rest.webp" width="640" height="481" alt="" loading="lazy" /></div>
-          <h3>资料存在本机</h3>
-          <p>任务、剧本、知识库、创作者名单都存在这台 Mac 上。生成回复时，相关内容通过你自己的 DeepSeek API 密钥发出，不经过我们的服务器。</p>
+          <h3 data-i18n="loc_3_t">资料存在本机</h3>
+          <p data-i18n="loc_3_p">任务、剧本、知识库、创作者名单都存在这台 Mac 上。生成回复时，相关内容通过你自己的 DeepSeek API 密钥发出，不经过我们的服务器。</p>
         </article>
       </div>
     </div>
@@ -282,38 +302,37 @@
   <section class="section faq" id="faq">
     <div class="wrap faq-grid">
       <header>
-        <p class="kicker">问答</p>
+        <p class="kicker" data-i18n="faq_kicker">问答</p>
         <h2 class="h2">FAQ</h2>
       </header>
       <div class="qa">
         <details>
-          <summary>它会不会乱回？</summary>
-          <p>它只按剧本和知识库回复，宁短勿长，一条通常一两句。拿不准的情况交回给你。刚开始用，你也可以在值班设置里只让它回指定的对象。</p>
+          <summary data-i18n="faq_1_q">它会不会乱回？</summary>
+          <p data-i18n="faq_1_a">它只按剧本和知识库回复，宁短勿长，一条通常一两句。拿不准的情况交回给你。刚开始用，你也可以在值班设置里只让它回指定的对象。</p>
         </details>
         <details>
-          <summary>我需要准备什么？</summary>
-          <p>一台 Apple Silicon 的 Mac（macOS 13 及以上）、本机装好的 Chrome / Edge / Chromium、你的私信收件箱网址，以及一把 DeepSeek API 密钥。第一次打开时，会有三步引导：连接浏览器、搭建收件箱、品牌与剧本。</p>
+          <summary data-i18n="faq_2_q">我需要准备什么？</summary>
+          <p data-i18n="faq_2_a">一台 Apple Silicon 的 Mac（macOS 13 及以上）、本机装好的 Chrome / Edge / Chromium、你的私信收件箱网址，以及一把 DeepSeek API 密钥。第一次打开时，会有三步引导：连接浏览器、搭建收件箱、品牌与剧本。</p>
         </details>
         <details>
-          <summary>支持哪些平台？</summary>
-          <p>只要是网页上的私信就行：Instagram、小红书、TikTok、X、LinkedIn、论坛、客服后台……它用浏览器读和回，跟你自己操作是同一个网页。</p>
+          <summary data-i18n="faq_3_q">支持哪些平台？</summary>
+          <p data-i18n="faq_3_a">只要是网页上的私信就行：Instagram、小红书、TikTok、X、LinkedIn、论坛、客服后台……它用浏览器读和回，跟你自己操作是同一个网页。</p>
         </details>
         <details>
-          <summary>对方问「你是不是机器人」怎么办？</summary>
-          <p>它不会撒谎糊弄过去。如果对方是认真在问，这条会交回给你，由你决定怎么回答。</p>
+          <summary data-i18n="faq_4_q">对方问「你是不是机器人」怎么办？</summary>
+          <p data-i18n="faq_4_a">它不会撒谎糊弄过去。如果对方是认真在问，这条会交回给你，由你决定怎么回答。</p>
         </details>
         <details>
-          <summary>我的数据去哪了？</summary>
-          <p>任务、剧本、知识库和创作者名单都保存在你的 Mac 上。只有生成回复需要的那部分对话和资料，会通过你自己的 API 密钥发送给 DeepSeek 处理。</p>
+          <summary data-i18n="faq_5_q">我的数据去哪了？</summary>
+          <p data-i18n="faq_5_a">任务、剧本、知识库和创作者名单都保存在你的 Mac 上。只有生成回复需要的那部分对话和资料，会通过你自己的 API 密钥发送给 DeepSeek 处理。</p>
         </details>
         <details>
-          <summary>我下班了，它还在干活吗？</summary>
-          <p>只要 Mac 开着、值班开着，它就继续按剧本回复和跟进。第二天早上，打开「需要你处理」看看它留给你的就行。</p>
+          <summary data-i18n="faq_6_q">我下班了，它还在干活吗？</summary>
+          <p data-i18n="faq_6_a">只要 Mac 开着、值班开着，它就继续按剧本回复和跟进。第二天早上，打开「需要你处理」看看它留给你的就行。</p>
         </details>
       </div>
     </div>
   </section>
-
 
 </main>
 
@@ -321,37 +340,37 @@
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="./"><img src="assets/kuplo-mark.svg" width="28" height="31" alt="" /><span>Kuplo</span></a>
-      <p>住在你 Mac 上的私信同事。</p>
-      <a class="btn btn-dark btn-sm" href="https://github.com/lonzhijun/kuplo-landing/releases">下载 Mac 版</a>
+      <p data-i18n="foot_tag">住在你 Mac 上的私信同事。</p>
+      <a class="btn btn-dark btn-sm" href="https://github.com/lonzhijun/kuplo-landing/releases" data-i18n="cta_download">下载 Mac 版</a>
     </div>
-    <nav class="foot-cols" aria-label="页脚导航">
+    <nav class="foot-cols" aria-label="页脚导航" data-i18n-aria="foot_nav_aria">
       <div>
-        <h4>页面</h4>
-        <a href="#day">它的一天</a>
-        <a href="#night">夜班</a>
-        <a href="#playbook">剧本</a>
-        <a href="#handoff">交还给你</a>
-        <a href="#local">本机</a>
-        <a href="#faq">问答</a>
+        <h4 data-i18n="foot_col1">页面</h4>
+        <a href="#day" data-i18n="nav_day">它的一天</a>
+        <a href="#night" data-i18n="nav_night">夜班</a>
+        <a href="#playbook" data-i18n="nav_playbook">剧本</a>
+        <a href="#handoff" data-i18n="nav_handoff">交还给你</a>
+        <a href="#local" data-i18n="nav_local">本机</a>
+        <a href="#faq" data-i18n="nav_faq">问答</a>
       </div>
       <div>
-        <h4>下载</h4>
+        <h4 data-i18n="foot_col2">下载</h4>
         <a href="https://github.com/lonzhijun/kuplo-landing/releases">Releases</a>
         <a href="https://github.com/lonzhijun/kuplo-landing">GitHub</a>
       </div>
       <div>
-        <h4>系统要求</h4>
+        <h4 data-i18n="foot_col3">系统要求</h4>
         <p>Apple Silicon</p>
-        <p>macOS 13 及以上</p>
+        <p data-i18n="foot_macos">macOS 13 及以上</p>
         <p>Chrome / Edge / Chromium</p>
       </div>
     </nav>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Kuplo. 保留所有权利。</span>
-    <span>插画与界面均来自 Kuplo 应用本身</span>
+    <span data-i18n="foot_copy">© 2026 Kuplo. 保留所有权利。</span>
+    <span data-i18n="foot_note">插画与界面均来自 Kuplo 应用本身</span>
   </div>
 </footer>
-<script src="site.js" defer></script>
+<script src="site.js"></script>
 </body>
 </html>
