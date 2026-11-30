@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kuplo — 住在 Mac 里的私信同事</title>
+    <title>Kuplo — 私信交给 Kuplo，时间留给你</title>
     <meta
       name="description"
       content="Kuplo 是装在 Mac 上的私信助手。它用你已经登录的浏览器，按剧本处理网页私信和跟进，拿不准的交回给你。剧本与档案保存在本机，生成回复所需内容通过你自己的 API 发送给 DeepSeek 处理。"
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content="Kuplo" />
-    <meta property="og:title" content="Kuplo — 住在 Mac 里的私信同事" />
+    <meta property="og:title" content="Kuplo — 私信交给 Kuplo，时间留给你" />
     <meta
       property="og:description"
       content="用你已经登录的浏览器，按剧本回复和跟进网页私信。拿不准的交回给你。剧本与档案保存在本机，模型推理通过你自己的 API 直连。"
@@ -23,7 +23,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kuplo — 住在 Mac 里的私信同事" />
+    <meta name="twitter:title" content="Kuplo — 私信交给 Kuplo，时间留给你" />
     <meta
       name="twitter:description"
       content="用你已经登录的浏览器，按剧本回复和跟进网页私信。拿不准的交回给你。"
@@ -70,9 +70,9 @@
         </a>
 
         <nav class="nav-links" aria-label="主导航">
-          <a href="#creators">发现创作者</a>
+          <a href="#creators">找达人</a>
           <a href="#duty">私信值班</a>
-          <a href="#workspace">你的工作台</a>
+          <a href="#workspace">工作台</a>
           <a href="#local-first">本机优先</a>
         </nav>
 
@@ -104,9 +104,9 @@
       </div>
 
       <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-        <a href="#creators">发现创作者</a>
+        <a href="#creators">找达人</a>
         <a href="#duty">私信值班</a>
-        <a href="#workspace">你的工作台</a>
+        <a href="#workspace">工作台</a>
         <a href="#local-first">本机优先</a>
         <a class="mobile-nav-cta" href="#macos">获取 macOS 版</a>
       </nav>
@@ -114,149 +114,70 @@
 
     <main id="main">
       <section class="hero" id="top">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker">
-              <span class="kicker-line"></span> 给做品牌的你，一位新同事
-            </p>
-            <h1>找达人，回私信。<br /><span>Kuplo 替你接班。</span></h1>
-            <p class="hero-sub">
-              把重复的沟通交给它，把值得花时间的决定留给你。<br
-                class="desktop-break"
-              />一位住在 Mac 里的私信助手，从找人到跟进，按你的剧本做事。
-            </p>
-            <div class="hero-actions">
-              <a class="btn-solid" href="#macos"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M16.6 12.8c0-2 1.6-3 1.7-3.1-1-1.4-2.6-1.6-3.2-1.6-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1 1.6 2.1 2.7 2 1.1 0 1.5-.7 2.9-.7s1.8.7 3 .7c1.2 0 1.9-1 2.6-2 .9-1.2 1.3-2.4 1.3-2.5-.1 0-2.1-.8-2.1-3.1ZM14.4 6.6c.6-.8 1.1-1.9 1-3-.9.1-2 .6-2.7 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3Z"
-                    fill="currentColor"
-                  /></svg
-                >获取 macOS 版</a
-              >
-              <a class="btn-text" href="#duty"
-                ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <circle
-                    cx="10"
-                    cy="10"
-                    r="8"
-                    stroke="currentColor"
-                    stroke-width="1.4"
-                  />
-                  <path d="m8 6.5 5 3.5-5 3.5z" fill="currentColor" /></svg
-                >看看它怎么工作</a
-              >
-            </div>
-            <p class="hero-compat">
-              为 Apple Silicon 而做 <span>·</span> macOS 13+
-            </p>
+        <div class="container hero-copy">
+          <p class="hero-kicker">Kuplo for macOS</p>
+          <h1>私信交给 Kuplo。<br /><span>时间留给你。</span></h1>
+          <p class="hero-sub">
+            找达人、聊合作、跟进私信。<br /><strong
+              >按你的剧本往前走，重要的决定留给你。</strong
+            >
+          </p>
+          <div class="hero-actions">
+            <a class="btn-solid" href="#macos">获取 macOS 版</a
+            ><a class="btn-text" href="#duty">看看它怎么工作</a>
           </div>
-          <div class="hero-scene" aria-label="Kuplo 产品交互示意">
-            <div class="scene-caption">
-              <span>你的 Mac，现在多了一位同事</span
-              ><span class="scene-caption-meta">产品演示</span>
-            </div>
-            <div class="scene-app">
-              <div class="scene-bar">
-                <div class="mock-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <span>Kuplo · 新任务</span><span class="scene-key">⌘ K</span>
-              </div>
-              <div class="scene-content">
-                <div class="scene-greeting">
-                  <img
-                    src="assets/kuplo-mark.png"
-                    alt=""
-                    width="40"
-                    height="40"
-                  /><span>先找人，还是先回私信？</span>
-                </div>
-                <div class="scene-prompt">
-                  帮我找墨尔本的美食博主，<br />粉丝 1 万到 10
-                  万，优先有邮箱的。
-                  <div class="prompt-footer">
-                    <span>知识库已连接</span
-                    ><span class="prompt-enter" aria-hidden="true">↵</span>
-                  </div>
-                </div>
-                <div class="scene-reply">
-                  <span class="scene-check" aria-hidden="true">✓</span>
-                  <div>
-                    <strong>候选名单，整理好了</strong>
-                    <p>按地区、领域与粉丝数筛选，联系信息一起备好。</p>
-                  </div>
-                </div>
-                <div class="scene-people">
-                  <div class="scene-person">
-                    <span class="person-avatar">CL</span>
-                    <div>
-                      <strong>Chloe Lin</strong
-                      ><span>美食探店 · Melbourne</span>
-                    </div>
-                    <span class="person-number">4.2 万</span
-                    ><span class="person-mail">有邮箱</span>
-                  </div>
-                  <div class="scene-person">
-                    <span class="person-avatar second">LP</span>
-                    <div>
-                      <strong>Liam Patel</strong
-                      ><span>咖啡与生活 · Melbourne</span>
-                    </div>
-                    <span class="person-number">6.8 万</span
-                    ><span class="person-mail">有邮箱</span>
-                  </div>
-                </div>
-                <a class="scene-next" href="#creators"
-                  >筛一筛这份候选名单 <span aria-hidden="true">＋</span></a
-                >
-              </div>
-            </div>
-            <div class="scene-note">
-              <img
-                src="assets/assistant-writing.png"
-                width="76"
-                height="76"
-                alt=""
-              />
-              <p>你定方向。<br /><strong>剩下的，一起往前推。</strong></p>
-              <span class="note-line" aria-hidden="true"></span>
+          <p class="hero-compat">Apple Silicon · macOS 13+</p>
+        </div>
+        <div class="hero-montage container">
+          <div class="montage-color" aria-hidden="true"></div>
+          <figure class="montage-photo">
+            <img
+              src="assets/creative-desk.webp"
+              alt="创作者在工作桌上整理拍摄素材"
+              width="1024"
+              height="1024"
+              fetchpriority="high"
+            />
+            <figcaption>你专心做品牌。</figcaption>
+          </figure>
+          <button
+            class="montage-app"
+            type="button"
+            data-zoom-src="images/01-home-new-task.webp"
+            data-zoom-caption="Kuplo macOS 真实界面：一句话发起任务"
+          >
+            <img
+              src="images/01-home-new-task.webp"
+              alt="Kuplo 的 Mac 工作台：从一句任务开始，发现创作者、起草邀约、处理私信和跟进合作"
+              width="1800"
+              height="1082"
+              fetchpriority="high"
+            />
+          </button>
+          <div class="montage-note">
+            <p>让每一次对话，<br />都有下一步。</p>
+            <div>
+              <span>找到合适的人</span><span>按你的剧本沟通</span
+              ><span>拿不准，交还给你</span>
             </div>
           </div>
+          <p class="montage-caption">
+            你的创意，你的关系，你的节奏。Kuplo 负责接着往前推。
+          </p>
         </div>
         <div class="container platform-strip">
           <p>从你已经登录的网页开始</p>
           <div>
-            <span class="platform-name">Instagram</span
-            ><span class="platform-name">小红书</span
-            ><span class="platform-name">TikTok</span
-            ><span class="platform-other">以及更多网页收件箱</span>
+            <span>Instagram</span><span>小红书</span><span>TikTok</span>
           </div>
-          <span class="platform-local"
-            ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <rect
-                x="3"
-                y="3"
-                width="14"
-                height="11"
-                rx="2"
-                stroke="currentColor"
-                stroke-width="1.4"
-              />
-              <path
-                d="M7 17h6m-3-3v3"
-                stroke="currentColor"
-                stroke-width="1.4"
-              /></svg
-            >本机运行，由你掌控</span
-          >
+          <p>熟悉的浏览器。自己的 Mac。</p>
         </div>
       </section>
       <section class="feature-section" id="creators">
         <div class="container feature-split">
           <div class="feature-copy">
             <p class="section-label">发现创作者</p>
-            <h2>好合作，<br />从找对人开始。</h2>
+            <h2>找到对的人。<br />然后，聊起来。</h2>
             <p class="section-body">
               说出城市、领域和粉丝范围。Kuplo
               整理候选名单、找出联系方式，再把合适的人接到下一次对话里。
@@ -345,7 +266,7 @@
         <div class="container">
           <div class="section-header-center">
             <p class="section-label">私信值班与剧本</p>
-            <h2>日常沟通它来。<br />重要决定，你来。</h2>
+            <h2>让对话往前走。<br /><span>把分寸留在手里。</span></h2>
             <p class="section-body">
               回复询问、确认寄样、跟进未回消息，按你设好的剧本往前走。<br />遇到超出预算或约定的事，就停下来，等你决定。
             </p>
@@ -457,8 +378,8 @@
         <div class="container">
           <div class="gallery-heading">
             <div>
-              <p class="section-label">为每天的工作而做</p>
-              <h2 id="gallery-title">从一句任务，<br />到一整套工作台。</h2>
+              <p class="section-label">把零散的工作接起来</p>
+              <h2 id="gallery-title">所有合作，<br />在一处接着做。</h2>
             </div>
             <p>
               任务、剧本、知识与工作浏览器，<br />在一个熟悉的 Mac
@@ -564,7 +485,7 @@
               </div>
               <div class="duo-copy">
                 <p class="section-label">工作浏览器</p>
-                <h3>熟悉的浏览器。<br />不用重新开始。</h3>
+                <h3>浏览器，<br />还是你熟悉的那个。</h3>
                 <p>
                   直接使用本机 Chrome、Edge 或 Chromium
                   的登录状态。助手做了什么，看得见；需要登录或验证时，由你在原网页完成。
@@ -616,7 +537,7 @@
               </div>
               <div class="duo-copy">
                 <p class="section-label">本地知识库</p>
-                <h3>懂你的品牌，<br />也知道你的底线。</h3>
+                <h3>有据可依。<br />有话好好说。</h3>
                 <p>
                   产品介绍、寄样规则、合作条件，放进本机知识库。每次邀约和回复，都从你确认过的资料出发。
                 </p>
@@ -677,7 +598,7 @@
               <p class="section-label section-label-light">
                 你的工作，你的 Mac
               </p>
-              <h2>一位同事，<br />也该懂得边界。</h2>
+              <h2>在你的 Mac 上。<br />也在你的掌控中。</h2>
               <p>
                 剧本、知识库、创作者档案，保存在这台 Mac 上。<br />模型请求通过你自己的
                 DeepSeek API 直连，相关内容会发送给模型服务商处理。
@@ -734,8 +655,8 @@
               height="72"
               alt="Kuplo"
             />
-            <p class="section-label">下一班，交给 Kuplo</p>
-            <h2>让合作向前。<br />给自己留点时间。</h2>
+            <p class="section-label">准备好换一种工作节奏了吗</p>
+            <h2>下一班，<br />交给 Kuplo。</h2>
             <p class="release-body">
               macOS 版正在准备中。安装包开放后，<br />你可以在这里找到它。
             </p>
@@ -807,9 +728,9 @@
           <span class="footer-copy">住在 Mac 里的私信同事</span>
         </div>
         <div class="footer-nav">
-          <a href="#creators">发现创作者</a>
+          <a href="#creators">找达人</a>
           <a href="#duty">私信值班</a>
-          <a href="#workspace">你的工作台</a>
+          <a href="#workspace">工作台</a>
           <a href="#local-first">本机优先</a>
           <a
             class="footer-host"
