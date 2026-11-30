@@ -257,14 +257,6 @@ h1 span {
   position: relative;
   margin-top: 80px;
 }
-.montage-color {
-  position: absolute;
-  left: 15%;
-  right: 0;
-  top: 56px;
-  height: 500px;
-  background: var(--blue);
-}
 .montage-photo {
   position: absolute;
   left: 0;
@@ -293,14 +285,19 @@ h1 span {
   top: 0;
   width: 69%;
   padding: 0;
-  box-shadow: 0 12px 32px #0002;
+  aspect-ratio: 2644 / 1560;
   cursor: zoom-in;
   border-radius: 12px;
   overflow: hidden;
   background: white;
 }
+/* Display only the native window, cropping the screenshot's baked-in desktop mat. */
 .montage-app img {
-  width: 100%;
+  position: absolute;
+  left: -4.46%;
+  top: -5%;
+  width: 108.93%;
+  max-width: none;
   height: auto;
 }
 .montage-note {
@@ -1461,9 +1458,6 @@ h2 span {
   .hero-montage {
     height: 720px;
   }
-  .montage-color {
-    height: 550px;
-  }
   .montage-photo {
     height: 480px;
   }
@@ -1490,9 +1484,6 @@ h2 span {
   .hero-montage {
     height: 570px;
     margin-top: 64px;
-  }
-  .montage-color {
-    height: 420px;
   }
   .montage-photo {
     height: 380px;
@@ -1621,11 +1612,6 @@ h2 span {
   .hero-montage {
     height: 500px;
     margin-top: 56px;
-  }
-  .montage-color {
-    top: 40px;
-    height: 350px;
-    left: 10%;
   }
   .montage-photo {
     top: 128px;
@@ -1985,12 +1971,6 @@ h2 span {
   .hero-montage {
     height: 390px;
     margin-top: 48px;
-  }
-  .montage-color {
-    top: 24px;
-    height: 280px;
-    left: 0;
-    right: -20px;
   }
   .montage-app {
     width: 94%;
