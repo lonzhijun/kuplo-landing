@@ -8,6 +8,10 @@ const ROOT = __dirname;
 
 const PUBLIC_ROOT_FILES = new Set([
   '/index.html',
+  '/how-it-works.html',
+  '/changelog.html',
+  '/next.html',
+  '/about.html',
   '/styles.css',
   '/site.js',
   '/favicon.svg',
@@ -15,6 +19,14 @@ const PUBLIC_ROOT_FILES = new Set([
   '/robots.txt',
   '/sitemap.xml',
 ]);
+
+const CLEAN_ROUTES = {
+  '/': 'index.html',
+  '/how-it-works': 'how-it-works.html',
+  '/changelog': 'changelog.html',
+  '/next': 'next.html',
+  '/about': 'about.html',
+};
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -25,12 +37,13 @@ app.use((req, res, next) => {
 app.use('/assets', express.static(path.join(ROOT, 'assets'), { maxAge: '7d' }));
 app.use('/images', express.static(path.join(ROOT, 'images'), { maxAge: '7d' }));
 
-app.get('/', (_req, res) => {
-  res.sendFile(path.join(ROOT, 'index.html'));
-});
-
 app.use((req, res, next) => {
-  if ((req.method === 'GET' || req.method === 'HEAD') && PUBLIC_ROOT_FILES.has(req.path)) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const cleanTarget = CLEAN_ROUTES[req.path];
+  if (cleanTarget) {
+    return res.sendFile(path.join(ROOT, cleanTarget));
+  }
+  if (PUBLIC_ROOT_FILES.has(req.path)) {
     return res.sendFile(path.join(ROOT, req.path.slice(1)));
   }
   return next();
