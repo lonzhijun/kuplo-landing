@@ -28,3 +28,15 @@ python3 -m http.server 8741
 预览地址：[https://lonzhijun.github.io/kuplo-landing/](https://lonzhijun.github.io/kuplo-landing/)。
 
 在仓库 Settings → Pages 中，Source 选 Deploy from a branch，分支 `main`，目录 `/`（根目录）。页面里的资源路径是相对路径，所以在这个子路径下也能打开。
+
+## 页面设计
+
+以「住在 Mac 里的私信同事」为主线，使用冷白、墨蓝和单一蓝色强调色。保留原有品牌人物和书写插画，展示达人发现、私信值班、人工接手、本地知识库与实机界面。首屏与互动区域为产品示意数据，实机截图单独标明。
+
+- 页面截图预览使用 WebP；放大预览打开保留的原始 PNG。
+- 移动导航、Tab 切换、短名单操作和原图弹窗支持键盘操作，遵循减少动态效果设置。
+- 下载尚未开放，因此入口指向本仓库 Releases。没有邮件收集后端，不显示虚假的预约成功状态。
+- 资料保存在本机；模型推理仍需发送相关内容给 DeepSeek，不承诺离线推理。
+- 保持静态网站结构，继续支持 GitHub Pages 子路径与 Cloudflare Pages，无需打包器。
+
+设计过程参考 [unslop](https://heydamir.design/unslop)，作者 Damir Sokolovsky（[@heydamir](https://x.com/heydamir)），CC BY 4.0。
