@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuplo — 留在 Mac 上的私信助手</title>
+  <meta name="description" content="Kuplo 是装在 Mac 上的私信助手。它用你已经登录的浏览器，按剧本处理网页私信和跟进，拿不准的交回给你。界面和资料都留在本机。">
+  <link rel="canonical" href="https://kuplo.app/">
+  <meta name="theme-color" content="#f3f2ee">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Kuplo">
+  <meta property="og:title" content="Kuplo — 留在 Mac 上的私信助手">
+  <meta property="og:description" content="用你已经登录的浏览器，按剧本回复和跟进网页私信。拿不准的交回给你。界面、剧本、知识库都留在这台 Mac 上。">
+  <meta property="og:url" content="https://kuplo.app/">
+  <meta property="og:image" content="https://kuplo.app/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kuplo — 留在 Mac 上的私信助手">
+  <meta name="twitter:description" content="用你已经登录的浏览器，按剧本回复和跟进网页私信。拿不准的交回给你。">
+  <meta name="twitter:image" content="https://kuplo.app/assets/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,560;1,6..72,450&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kuplo",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS 13 or later",
+    "processorRequirements": "Apple Silicon",
+    "url": "https://kuplo.app/",
+    "description": "装在 Mac 上的私信助手。使用已经登录的 Chrome、Edge 或 Chromium，按剧本处理网页私信，拿不准的交回给用户。界面、任务、剧本、知识库和浏览器都留在本机。",
+    "inLanguage": "zh-CN"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="assets/kuplo-mark.png" width="22" height="22" alt="">
+      Kuplo
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">目录</button>
+    <nav class="nav-links" id="nav-links" aria-label="页内">
+      <a href="#bounds">边界</a>
+      <a href="#start">准备</a>
+      <a href="#task">功能</a>
+      <a href="#local">本机</a>
+      <a class="nav-quiet" href="#macos">macOS 版</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="top">
+      <p class="kicker">macOS 桌面应用 · Apple Silicon · macOS 13+</p>
+      <h1>先找人，还是先回私信？</h1>
+      <p class="lede">Kuplo 帮你整理资料、处理网页私信、跟进合作。它用的是你这台 Mac 上已经登录的浏览器，按你写好的剧本往下说；拿不准的时候停下来问你。</p>
+      <div class="hero-aside">
+        <img class="pen-art" src="assets/assistant-writing.png" width="120" height="90" alt="">
+        <p>界面、任务、剧本、知识库和工作浏览器都留在这台电脑上。Kuplo 是给你自己用的桌面应用，不是可以登录的网站，也没有多租户的云端空间。</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/01-home-new-task.png" alt="Kuplo 首页，从一句话开始新任务">
+          </div>
+        </div>
+        <figcaption>首页。新任务从一句话开始，也可以从下面四件现成的事进去。</figcaption>
+      </figure>
+    </div>
+
+    <section class="wrap bounds" id="bounds" aria-labelledby="bounds-title">
+      <h2 id="bounds-title">先说清楚的四件事</h2>
+      <div class="bound-grid">
+        <article>
+          <h3>装在 Mac 上</h3>
+          <p>Apple Silicon，macOS 13 或更高。打开这个网站只能读说明，不能在网页里开始值班。</p>
+        </article>
+        <article>
+          <h3>登录留在原网站</h3>
+          <p>工作浏览器用你电脑上的 Chrome、Edge 或 Chromium。登录状态留在原来的网站，不搬进 Kuplo。</p>
+        </article>
+        <article>
+          <h3>密钥由你配置</h3>
+          <p>模型用的是你自己的 DeepSeek API 密钥，保存在这台 Kuplo 里。密钥还没保存，值班开始不了。</p>
+        </article>
+        <article>
+          <h3>关窗口不算下班</h3>
+          <p>把窗口关掉，值班还在。要停，回到应用里把值班关掉。</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="wrap toc" aria-label="功能目录">
+      <ol>
+        <li><a href="#start">三步准备</a></li>
+        <li><a href="#task">新任务</a></li>
+        <li><a href="#browser">工作浏览器</a></li>
+        <li><a href="#duty">私信值班</a></li>
+        <li><a href="#playbook">剧本</a></li>
+        <li><a href="#knowledge">知识库</a></li>
+        <li><a href="#creators">创作者</a></li>
+        <li><a href="#decide">需要你处理</a></li>
+        <li><a href="#local">本机记录</a></li>
+      </ol>
+    </nav>
+
+    <section class="wrap section" id="start">
+      <div class="section-head">
+        <div class="index-no">01</div>
+        <div>
+          <h2>和 Kuplo 一起开始</h2>
+          <p class="intro">第一次打开，按三步把浏览器、收件箱和品牌资料接上。顺序可以调：浏览器连上之后，可以先去写品牌资料，也可以继续添加收件箱。</p>
+        </div>
+      </div>
+      <div class="steps">
+        <article>
+          <span class="index-no">1</span>
+          <h3>连接浏览器</h3>
+          <p>Kuplo 打开工作浏览器，并保留网站上已有的登录状态。网站要求登录或验证时，你在那个页面上完成。连上之后，这里会显示浏览器已连接。</p>
+        </article>
+        <article>
+          <span class="index-no">2</span>
+          <h3>搭建收件箱</h3>
+          <p>贴上私信页的网址。Kuplo 用你浏览器里已经登录的账号整理已有对话，之后按剧本回复和跟进。</p>
+        </article>
+        <article>
+          <span class="index-no">3</span>
+          <h3>品牌与剧本</h3>
+          <p>把品牌资料和剧本搭好，后面的回复才有依据。收件箱可以稍后再加，先写资料也行。</p>
+        </article>
+      </div>
+
+      <div class="shot-row">
+        <figure class="shot">
+          <div class="shot-mat tight">
+            <div class="shot-canvas">
+              <img src="images/03-onboarding-browser.png" alt="首次引导：连接工作浏览器">
+            </div>
+          </div>
+          <figcaption>1. 连接工作浏览器，保留原网站登录状态。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-mat tight">
+            <div class="shot-canvas">
+              <img src="images/04-onboarding-inbox.png" alt="首次引导：搭建收件箱">
+            </div>
+          </div>
+          <figcaption>2. 贴上私信页网址，整理已加载的会话。</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot-mat tight">
+            <div class="shot-canvas">
+              <img src="images/05-onboarding-brand.png" alt="首次引导：搭建品牌与剧本">
+            </div>
+          </div>
+          <figcaption>3. 整理品牌资料和剧本草稿，确认后再保存。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="task">
+      <div class="section-head">
+        <div class="index-no">02</div>
+        <div>
+          <h2>新任务</h2>
+          <p class="intro">首页是当天的起点。你可以请它去找人，也可以先处理已经来的私信。交给它的事进任务列表；一段私信的进展和记忆，进私信档案。</p>
+        </div>
+      </div>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>一个输入框，加上四件可以立刻开始的事：发现创作者、起草合作邀约、处理网页私信、跟进还没回复的合作。侧栏里还有任务和私信档案。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>用一句话写清楚要做的事。需要引用品牌资料时，勾上知识库。浏览器准备好了，输入框旁会显示已就绪。也可以点「可以这样开头」里的某一件，不用从空白处想。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>找人和回私信从同一个地方开始。做完的事留在这台电脑的任务和档案里，下次打开还能接着看。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap section" id="browser">
+      <div class="section-head">
+        <div class="index-no">03</div>
+        <div>
+          <h2>工作浏览器</h2>
+          <p class="intro">浏览器还没连上的时候，首页会先问你要不要接一下。工作浏览器是 Kuplo 旁边的窗口，用的是你自己的 Chrome、Edge 或 Chromium。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/02-home-work-browser.png" alt="首页打开的工作浏览器面板">
+          </div>
+        </div>
+        <figcaption>工作浏览器面板。空白窗口不算已经连上，要先有收件箱网址。</figcaption>
+      </figure>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>Kuplo 用来打开私信页的浏览器窗口。它找的是你电脑上已经装好的浏览器，面板里可以切换。截图里的状态是已找到 Chrome。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>先填写收件箱网址，再打开工作浏览器。窗口开在旁边，不抢到 Kuplo 前面。网站要求登录或验证时，页面放到主窗口旁，由你自己完成。第一次使用，按提示允许浏览器操作。助手开始做事后，这里会列出它正在用的工具和具体内容。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>你继续用原来的网站账号收私信。密码留在浏览器里，登录状态留在原网站。Kuplo 不另做一个网页版收件箱。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap section" id="duty">
+      <div class="section-head">
+        <div class="index-no">04</div>
+        <div>
+          <h2>私信值班</h2>
+          <p class="intro">把收件箱交给助手。它用你浏览器里已登录的账号，按剧本回复和跟进，拿不准的才来问你。值班关着的时候，它不会去处理这些对话。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/06-duty-inbox.png" alt="私信值班页">
+          </div>
+        </div>
+        <figcaption>私信页。贴上收件箱网址，写上这段对话想达成什么，再搭建收件箱。</figcaption>
+      </figure>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>值班是助手去读这个收件箱、按剧本回复和跟进的状态。处理网页私信时，它会读取对话、梳理待办，并保存回复草稿。跟进没回复的合作时，它整理名单，并准备简短的跟进草稿。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>填上私信页网址。想达成什么可以不填，填的话就像例子里那样写清楚，比如约对方到店体验并确认时间。然后搭建收件箱。密钥已经保存在这台 Kuplo 里、并且有一份已登录的收件箱之后，再点开始值班。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>日常能按剧本往下走的对话，不必一条条自己盯着。拿不准的会回来问你。窗口可以关上，值班不会因此停掉。</dd>
+        </div>
+      </dl>
+      <p class="callout"><strong>还不能开始时，</strong>Kuplo 会直接说明原因：模型密钥还没保存在这个 Kuplo 里，或者还没有一份已登录的收件箱。这两件事都在这台电脑上完成。</p>
+    </section>
+
+    <section class="wrap section" id="playbook">
+      <div class="section-head">
+        <div class="index-no">05</div>
+        <div>
+          <h2>剧本</h2>
+          <p class="intro">助手按这里的规则回私信、推进对话。改完之后，下一条私信就按新的规则走。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/08-playbook.png" alt="剧本：目标、阶段和回复规则">
+          </div>
+        </div>
+        <figcaption>剧本的「目标与阶段」。另外三页是场景剧本、说话风格和值班手册。</figcaption>
+      </figure>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>助手回复私信时遵守的规则，分四页：目标与阶段、场景剧本、说话风格、值班手册。总目标写的是每段私信最终要推进到哪里。推进阶段按顺序排列，每次回复往下一阶段走一步。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>写下总目标，例如邀请对方体验新品，约好寄样地址并确认发布时间。再按顺序写阶段：了解对方的需求和情况，介绍最合适的方案，确认关键细节，直到对方确认下一步。改完点保存。想改的时候，也可以把修改交给值班里的助手。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>回复顺着同一条路往前走，而不是每条私信都重新想一遍该说到哪。规则在你自己的 Kuplo 里，改完下一条就生效。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap section" id="knowledge">
+      <div class="section-head">
+        <div class="index-no">06</div>
+        <div>
+          <h2>知识库</h2>
+          <p class="intro">知识库是本机上的资料。助手回答时引用这里的品牌资料和回复规则。页面上标着「本地项目」。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/09-knowledge.png" alt="知识库里的品牌资料与回复规则">
+          </div>
+        </div>
+        <figcaption>知识库还是空的时候。文档分知识文档和回复规则，可以按标题或文件名找。</figcaption>
+      </figure>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>助手引用的品牌资料和回复规则，存在这台电脑的当前项目里。还没有文档时，就是一份空列表。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>新建，或者导入已有的品牌资料、合作规则。列表可以切到全部、知识文档或回复规则，也可以搜索标题和文件名。需要整理时，把这件事交给旁边的助手。新任务里勾上知识库，找人和写回复时就会用到这些资料。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>合作条件、说法和品牌事实有一个固定的地方可查，助手回答时引用的是你放进去的内容。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap section" id="creators">
+      <div class="section-head">
+        <div class="index-no">07</div>
+        <div>
+          <h2>创作者</h2>
+          <p class="intro">找人是首页上的另一件事。你给出城市、领域和粉丝量，它按这些条件建立候选名单。名单之外，起草邀约和跟进没回复的合作，也从这里接着做。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/10-creators.png" alt="创作者页：按条件查找和整理名单">
+          </div>
+        </div>
+        <figcaption>创作者页。用一句话描述要找的人，或用筛选管理已保存的名单。</figcaption>
+      </figure>
+      <div class="sheet">
+        <div class="sheet-row">
+          <strong>发现合适的创作者</strong>
+          <p>按城市、领域与粉丝量建立候选名单。比如：帮我找 20 个墨尔本的美食博主，粉丝 1 万到 10 万。</p>
+        </div>
+        <div class="sheet-row">
+          <strong>起草合作邀约</strong>
+          <p>根据品牌权益写一条自然的合作私信。写的时候可以引用知识库里的品牌资料。</p>
+        </div>
+        <div class="sheet-row">
+          <strong>跟进未回复的合作</strong>
+          <p>整理待跟进名单，准备简短跟进草稿。</p>
+        </div>
+      </div>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>侧栏里的创作者，加上首页那几件和找人、邀约、跟进有关的开头。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>直接在新任务里写条件，或从「发现合适的创作者」进去。需要品牌说法时勾上知识库。邀约和跟进各自从对应的开头进入。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>找人、写第一句、整理还没回的人，都留在同一台 Kuplo 里，用的是你已经写过的资料。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap section" id="decide">
+      <div class="section-head">
+        <div class="index-no">08</div>
+        <div>
+          <h2>需要你处理</h2>
+          <p class="intro">剧本覆盖得了的对话，助手按阶段往前推。拿不准的，停下来交给你。私信页上的说法是：拿不准的才来问你。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/11-needs-you.png" alt="需要你处理：拿不准的对话会集中到这里">
+          </div>
+        </div>
+        <figcaption>需要你处理。助手拿不准、或网站要求验证时，会停在这一页等你。</figcaption>
+      </figure>
+      <div class="sheet">
+        <div class="sheet-row">
+          <strong>需要你处理</strong>
+          <p>拿不准的对话停在这里，等你看过再决定下一步。</p>
+        </div>
+        <div class="sheet-row">
+          <strong>私信档案</strong>
+          <p>私信的进展和记忆会保存在这里。你对照档案看它停在哪一句，不用重新把网页对话翻一遍。</p>
+        </div>
+        <div class="sheet-row">
+          <strong>交给值班里的助手</strong>
+          <p>改剧本或整理知识库时，也可以把这件事点给值班中的助手。它改的仍是这台电脑上的剧本和文档。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="local">
+      <div class="section-head">
+        <div class="index-no">09</div>
+        <div>
+          <h2>任务、档案和本机数据</h2>
+          <p class="intro">交给助手的事出现在任务里。私信走到哪一步、助手记得什么，写在私信档案里。这些和剧本、知识库、工作浏览器一样，留在你的 Mac 上。</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot-mat">
+          <div class="shot-canvas">
+            <img src="images/13-activity-log.png" alt="操作记录：任务、知识与连接的改动留在本机">
+          </div>
+        </div>
+        <figcaption>操作记录。任务和配置的改动写在这台电脑上，升级不会覆盖业务资料。</figcaption>
+      </figure>
+      <dl class="triad">
+        <div>
+          <dt>它是什么</dt>
+          <dd>任务、私信档案，以及助手做过的事，都写在这台 Mac 上，方便回看。Kuplo 没有要你登录的云端后台。</dd>
+        </div>
+        <div>
+          <dt>你怎么用</dt>
+          <dd>进行中的事回到任务里看。一段私信之后的进展，到私信档案里看。这个网站读不到这些记录。</dd>
+        </div>
+        <div>
+          <dt>它帮上什么</dt>
+          <dd>下次打开 Kuplo，上下文还在这台电脑上。关掉窗口不会把值班停掉，也不会把这些记录交到别处。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="wrap macos" id="macos">
+      <div class="macos-card">
+        <div>
+          <h2>macOS 版会放在这里</h2>
+          <p>适用于 Apple Silicon 的安装包准备好之后，会出现在这个位置。现在还没有可下载的文件，也不需要注册。Kuplo 只在 Mac 上运行，需要 macOS 13 或更高版本。</p>
+        </div>
+        <p class="status">尚未提供下载<span>Apple Silicon · macOS 13+</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="assets/kuplo-mark.png" width="18" height="18" alt="">
+      Kuplo
+    </a>
+    <p>留在这台 Mac 上的私信助手 · kuplo.app</p>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>
