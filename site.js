@@ -253,7 +253,22 @@
   const tabs = [...document.querySelectorAll(".pb-tabs [role=tab]")];
   const shot = document.getElementById("pb-shot");
 
-  let currentLang = document.documentElement.dataset.lang === "en" ? "en" : "zh";
+  const detectLang = () => {
+    if (document.documentElement.dataset.lang === "en" || document.documentElement.dataset.lang === "zh") {
+      return document.documentElement.dataset.lang;
+    }
+    try {
+      const q = new URLSearchParams(location.search).get("lang");
+      const saved = localStorage.getItem("kuplo-lang");
+      const navLang = (navigator.languages && navigator.languages[0]) || navigator.language || "zh";
+      const pick = (v) => (v && /^zh/i.test(v) ? "zh" : v && /^en/i.test(v) ? "en" : null);
+      return pick(q) || pick(saved) || (/^zh/i.test(navLang) ? "zh" : "en");
+    } catch (_e) {
+      return "zh";
+    }
+  };
+
+  let currentLang = detectLang();
 
   const applyLang = (lang, persist) => {
     currentLang = lang === "en" ? "en" : "zh";
@@ -296,11 +311,20 @@
       langToggle.textContent = t.lang_toggle_text;
       langToggle.setAttribute("aria-label", t.lang_toggle_aria);
     }
-    const isMenuOpen = burger.getAttribute("aria-expanded") === "true";
-    burger.setAttribute("aria-label", isMenuOpen ? t.menu_close : t.menu_open);
+    if (burger) {
+      const isMenuOpen = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-label", isMenuOpen ? t.menu_close : t.menu_open);
+    }
 
     if (persist) {
-      try { localStorage.setItem("kuplo-lang", currentLang); } catch (_e) {}
+      try {
+        localStorage.setItem("kuplo-lang", currentLang);
+        const url = new URL(location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.delete("lang");
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      } catch (_e) {}
     }
   };
 
