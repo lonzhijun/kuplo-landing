@@ -6,7 +6,9 @@
 <title>下载 Mac 版 · Kuplo</title>
 <meta name="description" content="下载 Kuplo Mac 版（Apple Silicon · macOS 13 及以上），查看安装与首次打开说明。" />
 <link rel="canonical" href="https://kuplo.app/download" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://kuplo.app/download" />
@@ -23,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=dl1" />
+<link rel="stylesheet" href="styles.css?v=dark1" />
 
 <script>
 (() => {
@@ -45,7 +47,7 @@
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="./" aria-label="Kuplo 首页" data-i18n-aria="brand_home">
-      <img src="assets/kuplo-mark.svg" width="28" height="31" alt="" />
+      <img src="assets/kuplo-mark.svg?v=mark2" width="30" height="30" alt="" />
       <span>Kuplo</span>
     </a>
     <nav class="nav-links" aria-label="主导航" data-i18n-aria="nav_main">
@@ -84,7 +86,7 @@
       <header class="sub-head">
         <p class="kicker" data-i18n="dl_kicker">下载 Mac 版</p>
         <h1 class="h2" data-i18n="dl_h">下载 Kuplo。</h1>
-        <p class="lede" data-i18n="dl_sub">Apple Silicon Mac 专用安装包（v0.1.0）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。</p>
+        <p class="lede" data-i18n="dl_sub">Apple Silicon Mac 专用安装包（v0.1.0 · MIT 开源）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。</p>
 
         <div class="dl-actions">
           <a class="btn btn-blue" id="dl-direct" href="https://dl.kuplo.app/Kuplo-0.1.0-macOS-arm64.dmg">
@@ -125,6 +127,10 @@
           <dd class="dl-mono">v0.1.0 · Apple Silicon (arm64)</dd>
         </div>
         <div>
+          <dt data-i18n="dl_m_lic_k">开源协议</dt>
+          <dd data-i18n="dl_m_lic_v">MIT 协议，免费开源</dd>
+        </div>
+        <div>
           <dt data-i18n="dl_m2_k">系统要求</dt>
           <dd data-i18n="dl_m2_v">macOS 13 (Ventura) 及以上 · M1 / M2 / M3 / M4</dd>
         </div>
@@ -153,7 +159,7 @@
 <footer class="site-foot">
   <div class="wrap foot-top">
     <div class="foot-brand">
-      <a class="brand" href="./"><img src="assets/kuplo-mark.svg" width="28" height="31" alt="" /><span>Kuplo</span></a>
+      <a class="brand" href="./"><img src="assets/kuplo-mark.svg?v=mark2" width="30" height="30" alt="" /><span>Kuplo</span></a>
       <p data-i18n="foot_tag">住在你 Mac 上的私信同事。</p>
       <a class="btn btn-dark btn-sm" href="https://dl.kuplo.app/Kuplo-0.1.0-macOS-arm64.dmg" data-i18n="cta_download">下载 Mac 版</a>
     </div>
@@ -185,10 +191,10 @@
     </nav>
   </div>
   <div class="wrap foot-bottom">
-    <span data-i18n="foot_copy">© 2026 Kuplo. 保留所有权利。</span>
+    <span data-i18n="foot_copy">© 2026 Kuplo · MIT 协议开源</span>
     <span data-i18n="foot_note">插画与界面均来自 Kuplo 应用本身</span>
   </div>
 </footer>
-<script src="site.js?v=dl1"></script>
+<script src="site.js?v=dark1"></script>
 </body>
 </html>

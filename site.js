@@ -144,7 +144,7 @@
       foot_col2: "下载",
       foot_col3: "系统要求",
       foot_macos: "macOS 13 及以上",
-      foot_copy: "© 2026 Kuplo. 保留所有权利。",
+      foot_copy: "© 2026 Kuplo · MIT 协议开源",
       foot_note: "插画与界面均来自 Kuplo 应用本身",
 
       // Changelog page
@@ -229,6 +229,8 @@
       ab_m0_k: "个人网站",
       ab_m_email_k: "邮箱",
       ab_m1_k: "开源与反馈",
+      ab_m_lic_k: "开源协议",
+      ab_m_lic_v: "MIT 协议开源",
       ab_m2_k: "最新版本",
       ab_m2_v: "前往 GitHub Releases 下载",
       ab_m3_k: "问题与建议",
@@ -237,7 +239,7 @@
       // Download page
       dl_kicker: "下载 Mac 版",
       dl_h: "下载 Kuplo。",
-      dl_sub: "Apple Silicon Mac 专用安装包（v0.1.0）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。",
+      dl_sub: "Apple Silicon Mac 专用安装包（v0.1.0 · MIT 开源）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。",
       dl_btn: "下载 Kuplo-0.1.0-macOS-arm64.dmg",
       dl_auto_note: "正在为你开始下载……如果没有自动开始，点击上方按钮即可重新下载。",
       dl_guide_label: "安装与首次打开",
@@ -251,6 +253,8 @@
       dl_s3_t: "三步开始值班",
       dl_s3_p: "打开 Kuplo 后按引导完成三步：连接你本机的 Chrome / Edge / Chromium、填入私信收件箱网址、配置你的 DeepSeek API 密钥。",
       dl_m1_k: "当前版本",
+      dl_m_lic_k: "开源协议",
+      dl_m_lic_v: "MIT 协议，免费开源",
       dl_m2_k: "系统要求",
       dl_m2_v: "macOS 13 (Ventura) 及以上 · M1 / M2 / M3 / M4",
       dl_m3_k: "需要准备",
@@ -504,7 +508,7 @@
       foot_col2: "Download",
       foot_col3: "Requirements",
       foot_macos: "macOS 13 or later",
-      foot_copy: "© 2026 Kuplo. All rights reserved.",
+      foot_copy: "© 2026 Kuplo · Open source under MIT License",
       foot_note: "Illustrations & UI captured directly from Kuplo",
 
       // Changelog page
@@ -589,6 +593,8 @@
       ab_m0_k: "Website",
       ab_m_email_k: "Email",
       ab_m1_k: "Repo & source",
+      ab_m_lic_k: "License",
+      ab_m_lic_v: "MIT License",
       ab_m2_k: "Latest builds",
       ab_m2_v: "Download on GitHub Releases",
       ab_m3_k: "Feedback",
@@ -597,7 +603,7 @@
       // Download page
       dl_kicker: "Download for Mac",
       dl_h: "Download Kuplo.",
-      dl_sub: "Built for Apple Silicon Macs (v0.1.0). Install Kuplo locally and start running shifts with the browser you’re already signed into.",
+      dl_sub: "Built for Apple Silicon Macs (v0.1.0 · MIT open source). Install Kuplo locally and start running shifts with the browser you’re already signed into.",
       dl_btn: "Download Kuplo-0.1.0-macOS-arm64.dmg",
       dl_auto_note: "Your download is starting… If it didn’t begin automatically, click the button above.",
       dl_guide_label: "Install & first launch",
@@ -611,6 +617,8 @@
       dl_s3_t: "Start your shift in 3 steps",
       dl_s3_p: "Launch Kuplo and follow the 3-step setup: connect your local Chrome / Edge / Chromium, paste your DM inbox URL, and add your DeepSeek API key.",
       dl_m1_k: "Version",
+      dl_m_lic_k: "License",
+      dl_m_lic_v: "MIT License · Free & open source",
       dl_m2_k: "System",
       dl_m2_v: "macOS 13 (Ventura) or later · M1 / M2 / M3 / M4",
       dl_m3_k: "Requirements",
@@ -929,9 +937,11 @@
   const stage = dusk && dusk.querySelector(".dusk-stage");
   const clock = dusk && dusk.querySelector(".dusk-clock");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
   const DAY = [255, 255, 255], NIGHT = [25, 25, 25], INK = [27, 27, 26], MOON = [235, 235, 234];
+  const DARK_BG = [25, 25, 25], MIDNIGHT = [17, 17, 17], DIM_MOON = [165, 165, 160];
   let ticking = false;
   const paint = () => {
     ticking = false;
@@ -940,8 +950,12 @@
     const vh = window.innerHeight;
     const p = reduce.matches ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
     const dark = smooth(0.05, 0.6, p);
-    stage.style.setProperty("--dusk-bg", `rgb(${mix(DAY, NIGHT, dark)})`);
-    stage.style.setProperty("--dusk-fg", `rgb(${mix(INK, MOON, smooth(0.36, 0.46, dark))})`);
+    const isDarkMode = darkScheme.matches;
+    const bgFrom = isDarkMode ? DARK_BG : DAY;
+    const bgTo = isDarkMode ? MIDNIGHT : NIGHT;
+    const fgFrom = isDarkMode ? DIM_MOON : INK;
+    stage.style.setProperty("--dusk-bg", `rgb(${mix(bgFrom, bgTo, dark)})`);
+    stage.style.setProperty("--dusk-fg", `rgb(${mix(fgFrom, MOON, smooth(0.36, 0.46, dark))})`);
     stage.style.setProperty("--line-o", smooth(0.6, 0.85, p).toFixed(3));
     const mins = 19 * 60 + Math.round((p * 270) / 5) * 5;
     clock.textContent = `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")}`;
@@ -954,6 +968,7 @@
   if (dusk) {
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
+    darkScheme.addEventListener("change", queue);
     paint();
   }
 

@@ -6,7 +6,9 @@
 <title>Kuplo · 自动把私信推进到结果的 AI Agent</title>
 <meta name="description" content="Kuplo 是住在你 Mac 上的私信同事。它用你已经登录的浏览器找人、发邀约、回私信、跟进没回的人，照你写的剧本办事，拿不准的原样交回给你。" />
 <link rel="canonical" href="https://kuplo.app/" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://kuplo.app/" />
@@ -23,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=dl1" />
+<link rel="stylesheet" href="styles.css?v=dark1" />
 
 <script>
 (() => {
@@ -48,6 +50,8 @@
   "operatingSystem": "macOS 13 or later",
   "processorRequirements": "Apple Silicon",
   "url": "https://kuplo.app/",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
   "description": "住在 Mac 上的私信助手。用已经登录的浏览器找人、发邀约、回私信、跟进，照剧本办事，拿不准的交回给用户。",
   "inLanguage": ["zh-CN", "en"]
 }
@@ -59,7 +63,7 @@
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="./" aria-label="Kuplo 首页" data-i18n-aria="brand_home">
-      <img src="assets/kuplo-mark.svg" width="28" height="31" alt="" />
+      <img src="assets/kuplo-mark.svg?v=mark2" width="30" height="30" alt="" />
       <span>Kuplo</span>
     </a>
     <nav class="nav-links" aria-label="主导航" data-i18n-aria="nav_main">
@@ -109,13 +113,16 @@
     </div>
 
     <div class="wrap hero-stage">
-      <figure class="window reveal">
+      <figure class="window window-hero reveal">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="images/app/home-light.webp" width="2160" height="1350" fetchpriority="high"
-             alt="Kuplo 首页：左侧是新任务、私信、剧本、知识库、创作者；中间写着「该休息了老大，有啥活直接扔给我」，输入框里是一句找墨尔本美食博主的任务。"
-             data-i18n-alt="hero_img_alt" />
+        <picture>
+          <source srcset="images/app/home-dark.webp" media="(prefers-color-scheme: dark)" />
+          <img src="images/app/home-light.webp" width="2160" height="1350" fetchpriority="high"
+               alt="Kuplo 首页：左侧是新任务、私信、剧本、知识库、创作者；中间写着「该休息了老大，有啥活直接扔给我」，输入框里是一句找墨尔本美食博主的任务。"
+               data-i18n-alt="hero_img_alt" />
+        </picture>
       </figure>
-      <img class="hero-buddy" src="assets/art/lead-on.webp" width="640" height="481" alt="" aria-hidden="true" />
+      <div class="hero-buddy" aria-hidden="true"><img src="assets/art/lead-on.webp" width="640" height="481" alt="" /></div>
     </div>
 
     <div class="wrap platforms" aria-label="适用于有网页私信的网站" data-i18n-aria="plat_aria">
@@ -378,7 +385,7 @@
 <footer class="site-foot">
   <div class="wrap foot-top">
     <div class="foot-brand">
-      <a class="brand" href="./"><img src="assets/kuplo-mark.svg" width="28" height="31" alt="" /><span>Kuplo</span></a>
+      <a class="brand" href="./"><img src="assets/kuplo-mark.svg?v=mark2" width="30" height="30" alt="" /><span>Kuplo</span></a>
       <p data-i18n="foot_tag">住在你 Mac 上的私信同事。</p>
       <a class="btn btn-dark btn-sm" href="download.html?auto=1" data-i18n="cta_download">下载 Mac 版</a>
     </div>
@@ -410,10 +417,10 @@
     </nav>
   </div>
   <div class="wrap foot-bottom">
-    <span data-i18n="foot_copy">© 2026 Kuplo. 保留所有权利。</span>
+    <span data-i18n="foot_copy">© 2026 Kuplo · MIT 协议开源</span>
     <span data-i18n="foot_note">插画与界面均来自 Kuplo 应用本身</span>
   </div>
 </footer>
-<script src="site.js?v=dl1"></script>
+<script src="site.js?v=dark1"></script>
 </body>
 </html>
