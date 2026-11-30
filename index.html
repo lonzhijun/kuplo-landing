@@ -1,786 +1,368 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kuplo — 私信交给 Kuplo，时间留给你</title>
-    <meta
-      name="description"
-      content="Kuplo 是装在 Mac 上的私信助手。它用你已经登录的浏览器，按剧本处理网页私信和跟进，拿不准的交回给你。剧本与档案保存在本机，生成回复所需内容通过你自己的 API 发送给 DeepSeek 处理。"
-    />
-    <link rel="canonical" href="https://kuplo.app/" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content="Kuplo" />
-    <meta property="og:title" content="Kuplo — 私信交给 Kuplo，时间留给你" />
-    <meta
-      property="og:description"
-      content="用你已经登录的浏览器，按剧本回复和跟进网页私信。拿不准的交回给你。剧本与档案保存在本机，模型推理通过你自己的 API 直连。"
-    />
-    <meta property="og:url" content="https://kuplo.app/" />
-    <meta property="og:image" content="https://kuplo.app/assets/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kuplo — 私信交给 Kuplo，时间留给你" />
-    <meta
-      name="twitter:description"
-      content="用你已经登录的浏览器，按剧本回复和跟进网页私信。拿不准的交回给你。"
-    />
-    <meta name="twitter:image" content="https://kuplo.app/assets/og.png" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Kuplo",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "macOS 13 or later",
-        "processorRequirements": "Apple Silicon",
-        "url": "https://kuplo.app/",
-        "description": "装在 Mac 上的私信助手。使用已经登录的 Chrome、Edge 或 Chromium，按剧本处理网页私信，拿不准的交回给用户。任务、剧本和知识库保存在本机；生成回复所需的私信与资料通过用户自己的 API 发送给 DeepSeek 处理。",
-        "inLanguage": "zh-CN"
-      }
-    </script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">跳到正文</a>
-    <header class="site-header" id="site-header">
-      <div class="header-inner">
-        <a class="brand" href="#top">
-          <img
-            class="brand-mark"
-            src="assets/kuplo-mark.png"
-            width="26"
-            height="26"
-            alt="Kuplo 图标"
-            referrerpolicy="no-referrer"
-          />
-          <span class="brand-wordmark">Kuplo</span>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kuplo · 私信，有人值班了</title>
+<meta name="description" content="Kuplo 是住在你 Mac 上的私信同事。它用你已经登录的浏览器找达人、发邀约、回私信、跟进没回的人，照你写的剧本办事，拿不准的原样交回给你。" />
+<link rel="canonical" href="https://kuplo.app/" />
+<meta name="theme-color" content="#FFFFFF" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kuplo.app/" />
+<meta property="og:title" content="Kuplo · 私信，有人值班了" />
+<meta property="og:description" content="住在你 Mac 上的私信同事。照你的剧本回复、跟进，拿不准的交回给你。" />
+<meta property="og:image" content="https://kuplo.app/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="favicon.svg?v=mascot" type="image/svg+xml" />
+<link rel="icon" href="favicon.png?v=mascot" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=mascot" />
+
+<link rel="preload" href="assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kuplo",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "macOS 13 or later",
+  "processorRequirements": "Apple Silicon",
+  "url": "https://kuplo.app/",
+  "description": "住在 Mac 上的私信助手。用已经登录的浏览器找达人、发邀约、回私信、跟进，照剧本办事，拿不准的交回给用户。",
+  "inLanguage": "zh-CN"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="./" aria-label="Kuplo 首页">
+      <img src="assets/kuplo-mark.svg" width="28" height="31" alt="" />
+      <span>Kuplo</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#day">它的一天</a>
+      <a href="#night">夜班</a>
+      <a href="#playbook">剧本</a>
+      <a href="#handoff">交还给你</a>
+      <a href="#local">本机</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <a class="btn btn-dark btn-sm" href="https://github.com/lonzhijun/kuplo-landing/releases">下载 Mac 版</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="打开菜单">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="移动端导航" hidden>
+    <a href="#day">它的一天</a>
+    <a href="#night">夜班</a>
+    <a href="#playbook">剧本</a>
+    <a href="#handoff">交还给你</a>
+    <a href="#local">本机</a>
+    <a href="#faq">问答</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Kuplo for macOS</p>
+      <h1 class="display">私信，<br class="br-sm" />有人<span class="scribble">值班<svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16c38-9 86-12 128-8 30 3 56 6 84-2" /></svg></span>了。</h1>
+      <p class="lede">Kuplo 是住在你 Mac 上的一位同事。它用你已经登录的浏览器找达人、发邀约、回私信、跟进没回的人。照你写的剧本办事，拿不准的，原样交回给你。</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="https://github.com/lonzhijun/kuplo-landing/releases">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.8 2-1.7.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1zM9.6 3.6c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2.1.8 0 1.5-.4 2-1z" fill="currentColor"/></svg>
+          下载 Mac 版
         </a>
-
-        <nav class="nav-links" aria-label="主导航">
-          <a href="#creators">找达人</a>
-          <a href="#duty">私信值班</a>
-          <a href="#workspace">工作台</a>
-          <a href="#local-first">本机优先</a>
-        </nav>
-
-        <div class="header-right">
-          <a class="btn-solid btn-nav" href="#macos">获取 macOS 版</a>
-          <button
-            class="nav-burger"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-nav"
-            aria-label="打开菜单"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 6h14M3 10h14M3 14h14"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              />
-            </svg>
-          </button>
-        </div>
+        <a class="btn btn-ghost" href="#day">看它怎么值班 <span aria-hidden="true">↓</span></a>
       </div>
-
-      <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-        <a href="#creators">找达人</a>
-        <a href="#duty">私信值班</a>
-        <a href="#workspace">工作台</a>
-        <a href="#local-first">本机优先</a>
-        <a class="mobile-nav-cta" href="#macos">获取 macOS 版</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="container hero-copy">
-          <p class="hero-kicker">Kuplo for macOS</p>
-          <h1>私信交给 Kuplo。<br /><span>时间留给你。</span></h1>
-          <p class="hero-sub">
-            找达人、聊合作、跟进私信。<br /><strong
-              >按你的剧本往前走，重要的决定留给你。</strong
-            >
-          </p>
-          <div class="hero-actions">
-            <a class="btn-solid" href="#macos">获取 macOS 版</a
-            ><a class="btn-text" href="#duty">看看它怎么工作</a>
-          </div>
-          <p class="hero-compat">Apple Silicon · macOS 13+</p>
-        </div>
-        <div class="hero-montage container">
-          <figure class="montage-photo">
-            <img
-              src="assets/creative-desk.webp"
-              alt="创作者在工作桌上整理拍摄素材"
-              width="1024"
-              height="1024"
-              fetchpriority="high"
-            />
-            <figcaption>你专心做品牌。</figcaption>
-          </figure>
-          <button
-            class="montage-app"
-            type="button"
-            data-zoom-src="images/01-home-new-task.webp"
-            data-zoom-caption="Kuplo macOS 真实界面：一句话发起任务"
-          >
-            <img
-              src="images/01-home-new-task.webp"
-              alt="Kuplo 的 Mac 工作台：从一句任务开始，发现创作者、起草邀约、处理私信和跟进合作"
-              width="1800"
-              height="1082"
-              fetchpriority="high"
-            />
-          </button>
-          <div class="montage-note">
-            <p>让每一次对话，<br />都有下一步。</p>
-            <div>
-              <span>找到合适的人</span><span>按你的剧本沟通</span
-              ><span>拿不准，交还给你</span>
-            </div>
-          </div>
-          <p class="montage-caption">
-            你的创意，你的关系，你的节奏。Kuplo 负责接着往前推。
-          </p>
-        </div>
-        <div class="container platform-strip">
-          <p>从你已经登录的网页开始</p>
-          <div>
-            <span>Instagram</span><span>小红书</span><span>TikTok</span>
-          </div>
-          <p>熟悉的浏览器。自己的 Mac。</p>
-        </div>
-      </section>
-      <section class="feature-section" id="creators">
-        <div class="container feature-split">
-          <div class="feature-copy">
-            <p class="section-label">发现创作者</p>
-            <h2>找到对的人。<br />然后，聊起来。</h2>
-            <p class="section-body">
-              说出城市、领域和粉丝范围。Kuplo
-              整理候选名单、找出联系方式，再把合适的人接到下一次对话里。
-            </p>
-
-            <ul class="feature-points">
-              <li>
-                <strong>说条件，不用填一堆筛选框</strong>
-                <span
-                  >按平台、地区、领域和粉丝数区间快速建立候选库与短名单。</span
-                >
-              </li>
-              <li>
-                <strong>从找人，到第一句邀约</strong>
-                <span
-                  >覆盖发现创作者、评估合作匹配度、起草私信邀约与准备邮件邀约。</span
-                >
-              </li>
-              <li>
-                <strong>上次聊到哪，这次接着聊</strong>
-                <span
-                  >每个候选人的历史沟通与跟进节点留在本地，下次打开直接续上。</span
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="demo-stage demo-stage-mist">
-            <div class="app-mock">
-              <div class="mock-topbar">
-                <div class="mock-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="mock-search-bar">
-                  <span>墨尔本美食博主 · 粉丝 1 万–10 万 · 优先有邮箱</span>
-                </div>
-              </div>
-
-              <div class="mock-filter-bar">
-                <div
-                  class="mock-seg"
-                  role="tablist"
-                  aria-label="筛选创作者列表"
-                >
-                  <button
-                    class="mock-seg-btn is-active"
-                    type="button"
-                    role="tab"
-                    aria-selected="true"
-                    data-creator-filter="all"
-                  >
-                    全部 <span class="num-count" id="count-all">6</span>
-                  </button>
-                  <button
-                    class="mock-seg-btn"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    data-creator-filter="email"
-                  >
-                    有邮箱 <span class="num-count" id="count-email">5</span>
-                  </button>
-                  <button
-                    class="mock-seg-btn"
-                    type="button"
-                    role="tab"
-                    aria-selected="false"
-                    data-creator-filter="shortlist"
-                  >
-                    短名单 <span class="num-count" id="count-shortlist">3</span>
-                  </button>
-                </div>
-                <span class="mock-meta-hint">交互演示 · 试着添加短名单</span>
-              </div>
-
-              <div
-                class="creator-table"
-                id="creator-table"
-                role="region"
-                aria-live="polite"
-              ></div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="feature-section feature-section-tint" id="duty">
-        <div class="container">
-          <div class="section-header-center">
-            <p class="section-label">私信值班与剧本</p>
-            <h2>让对话往前走。<br /><span>把分寸留在手里。</span></h2>
-            <p class="section-body">
-              回复询问、确认寄样、跟进未回消息，按你设好的剧本往前走。<br />遇到超出预算或约定的事，就停下来，等你决定。
-            </p>
-          </div>
-          <div class="inbox-workbench">
-            <aside
-              class="inbox-threads"
-              role="tablist"
-              aria-label="选择演示私信对话"
-            >
-              <div class="inbox-col-head">
-                <span>值班对话示例</span>
-                <span class="inbox-head-sub">交互演示</span>
-              </div>
-
-              <button
-                class="thread-btn is-active"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-thread="chloe"
-              >
-                <div class="thread-top">
-                  <strong>Chloe Lin</strong>
-                  <span class="thread-time">2 分钟前</span>
-                </div>
-                <p class="thread-preview">
-                  新品体验需要自己付邮费吗？我下周三刚好有空拍。
-                </p>
-                <span class="thread-state state-auto"
-                  >按剧本自动推进 · 阶段 3/4</span
-                >
-              </button>
-
-              <button
-                class="thread-btn"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-thread="marcus"
-              >
-                <div class="thread-top">
-                  <strong>Marcus Vance</strong>
-                  <span class="thread-time">3 天前</span>
-                </div>
-                <p class="thread-preview">
-                  首次邀约已读未回，已按值班设置备好轻声跟进草稿。
-                </p>
-                <span class="thread-state state-follow"
-                  >沉默自动跟进 · 草稿已就绪</span
-                >
-              </button>
-
-              <button
-                class="thread-btn"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-thread="hannah"
-              >
-                <div class="thread-top">
-                  <strong>Hannah Wu</strong>
-                  <span class="thread-time">刚刚</span>
-                </div>
-                <p class="thread-preview">
-                  图文 + Reels 打包报价 $1,200 AUD，不接纯置换哦。
-                </p>
-                <span class="thread-state state-handoff"
-                  >需要你处理 · 超出剧本预算</span
-                >
-              </button>
-            </aside>
-
-            <div
-              class="inbox-detail"
-              id="inbox-detail"
-              aria-live="polite"
-            ></div>
-          </div>
-          <div class="playbook-strip">
-            <div class="playbook-item">
-              <h3>目标与阶段</h3>
-              <p>
-                写明总目标和推进顺序，每次回复都往下一阶段迈一步，不再从零组织语言。
-              </p>
-            </div>
-            <div class="playbook-item">
-              <h3>场景剧本</h3>
-              <p>
-                为问报价、约寄样、改档期、沉默未回等高频场景设好标准动作，改完下一条即生效。
-              </p>
-            </div>
-            <div class="playbook-item">
-              <h3>说话风格</h3>
-              <p>
-                保持你们团队真实的措辞与分寸，避免生硬群发腔，也能随时交给值班助手代改。
-              </p>
-            </div>
-            <div class="playbook-item">
-              <h3>多工位值班设置</h3>
-              <p>
-                自由指定回复范围（所有私信或只回指定对象）、并行工位数量与对方不回时自动跟进。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="product-gallery" aria-labelledby="gallery-title">
-        <div class="container">
-          <div class="gallery-heading">
-            <div>
-              <p class="section-label">把零散的工作接起来</p>
-              <h2 id="gallery-title">所有合作，<br />在一处接着做。</h2>
-            </div>
-            <p>
-              任务、剧本、知识与工作浏览器，<br />在一个熟悉的 Mac
-              窗口里，各就各位。
-            </p>
-          </div>
-          <div
-            class="desktop-tabs"
-            role="tablist"
-            aria-label="切换 Kuplo 实机界面"
-          >
-            <button
-              class="d-tab is-active"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-hero-screen="home"
-            >
-              新任务
-            </button>
-            <button
-              class="d-tab"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-hero-screen="browser"
-            >
-              工作浏览器
-            </button>
-            <button
-              class="d-tab"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-hero-screen="playbook"
-            >
-              推进剧本
-            </button>
-            <button
-              class="d-tab"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-hero-screen="settings"
-            >
-              值班设置
-            </button>
-            <button
-              class="d-tab"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-hero-screen="templates"
-            >
-              任务模板
-            </button>
-          </div>
-          <button
-            class="desktop-window"
-            id="hero-window-zoom"
-            type="button"
-            aria-label="点击全屏查看 Kuplo 实机界面"
-          >
-            <img
-              id="hero-screen-img"
-              src="images/01-home-new-task.webp"
-              alt="Kuplo macOS 桌面应用主界面：先找人，还是先回私信？"
-              loading="lazy"
-              width="1440"
-              height="866"
-            />
-          </button>
-          <div class="gallery-foot">
-            <span>Kuplo for macOS · 真实应用界面</span
-            ><button type="button" id="hero-zoom-btn">放大查看</button>
-          </div>
-        </div>
-      </section>
-      <section class="feature-section" id="workspace">
-        <div class="container">
-          <div class="duo-grid">
-            <div class="duo-block">
-              <div class="duo-visual-backdrop">
-                <img
-                  class="duo-backdrop-img"
-                  src="src/assets/images/studio_stone_surface_1796040829839.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  referrerpolicy="no-referrer"
-                />
-                <div
-                  class="duo-shot"
-                  data-zoom-src="images/02-home-work-browser.webp"
-                  data-zoom-caption="工作浏览器面板：直接调用你本机已装好的 Chrome 或 Edge，密码与登录态留在原网站"
-                >
-                  <img
-                    src="images/02-home-work-browser.webp"
-                    alt="Kuplo 工作浏览器面板，显示已找到本机 Chrome"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-              </div>
-              <div class="duo-copy">
-                <p class="section-label">工作浏览器</p>
-                <h3>浏览器，<br />还是你熟悉的那个。</h3>
-                <p>
-                  直接使用本机 Chrome、Edge 或 Chromium
-                  的登录状态。助手做了什么，看得见；需要登录或验证时，由你在原网页完成。
-                </p>
-              </div>
-            </div>
-            <div class="duo-block">
-              <div class="kb-stage">
-                <div class="kb-window">
-                  <div
-                    class="kb-sidebar"
-                    role="tablist"
-                    aria-label="浏览本机知识库文档"
-                  >
-                    <div class="kb-side-title">本机项目文档</div>
-                    <button
-                      class="kb-doc-btn is-active"
-                      type="button"
-                      role="tab"
-                      aria-selected="true"
-                      data-kb-doc="gifting"
-                    >
-                      <span class="kb-doc-name">新品寄样权益.md</span>
-                      <span class="kb-doc-meta">知识文档</span>
-                    </button>
-                    <button
-                      class="kb-doc-btn"
-                      type="button"
-                      role="tab"
-                      aria-selected="false"
-                      data-kb-doc="budget"
-                    >
-                      <span class="kb-doc-name">合作报价底线.md</span>
-                      <span class="kb-doc-meta">回复规则</span>
-                    </button>
-                    <button
-                      class="kb-doc-btn"
-                      type="button"
-                      role="tab"
-                      aria-selected="false"
-                      data-kb-doc="voice"
-                    >
-                      <span class="kb-doc-name">品牌说话风格.md</span>
-                      <span class="kb-doc-meta">回复规则</span>
-                    </button>
-                  </div>
-                  <div class="kb-editor" id="kb-editor"></div>
-                </div>
-              </div>
-              <div class="duo-copy">
-                <p class="section-label">本地知识库</p>
-                <h3>有据可依。<br />有话好好说。</h3>
-                <p>
-                  产品介绍、寄样规则、合作条件，放进本机知识库。每次邀约和回复，都从你确认过的资料出发。
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="onboard-section">
-        <div class="container">
-          <div class="onboard-top">
-            <div>
-              <p class="section-label">三步上手</p>
-              <h2>接好工作台，就能开始。</h2>
-            </div>
-            <button
-              class="link-quiet-btn"
-              type="button"
-              data-zoom-src="images/03-onboarding-browser.webp"
-              data-zoom-caption="首次启动引导：连接工作浏览器、搭建收件箱、确认品牌与剧本"
-            >
-              查看首次引导实机截图
-            </button>
-          </div>
-
-          <div class="steps-row">
-            <div class="step-col">
-              <span class="step-index">第一步</span>
-              <h3>连接工作浏览器</h3>
-              <p>
-                打开你电脑上的 Chrome、Edge 或
-                Chromium，保留原网站已有的登录状态，无需在 Kuplo 里重新输密码。
-              </p>
-            </div>
-            <div class="step-col">
-              <span class="step-index">第二步</span>
-              <h3>贴上私信页网址</h3>
-              <p>
-                把 Instagram、小红书等网页端私信收件箱网址贴进来，Kuplo
-                自动梳理已有对话。也可以先去写品牌资料。
-              </p>
-            </div>
-            <div class="step-col">
-              <span class="step-index">第三步</span>
-              <h3>确认品牌资料与剧本</h3>
-              <p>
-                把品牌事实、总目标和推进阶段确认保存，配好你的 DeepSeek API
-                密钥，就能一键开始私信值班。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="privacy-band" id="local-first">
-        <div class="container">
-          <div class="privacy-top">
-            <div class="privacy-intro">
-              <p class="section-label section-label-light">
-                你的工作，你的 Mac
-              </p>
-              <h2>在你的 Mac 上。<br />也在你的掌控中。</h2>
-              <p>
-                剧本、知识库、创作者档案，保存在这台 Mac 上。<br />模型请求通过你自己的
-                DeepSeek API 直连，相关内容会发送给模型服务商处理。
-              </p>
-            </div>
-            <button
-              class="link-dark-subtle"
-              type="button"
-              data-zoom-src="images/13-activity-log.webp"
-              data-zoom-caption="本机操作记录：任务、知识与连接的每一次改动都留在本地，应用升级不会覆盖业务资料"
-            >
-              查看本机操作记录界面
-            </button>
-          </div>
-
-          <div class="privacy-grid">
-            <div class="privacy-cell">
-              <h3>装在 Apple Silicon Mac 上</h3>
-              <p>
-                需要 Apple Silicon 芯片与 macOS 13
-                或更高版本。打开这个网站只能了解产品，无法在网页里登录或开启值班。
-              </p>
-            </div>
-            <div class="privacy-cell">
-              <h3>登录状态留在原网站</h3>
-              <p>
-                复用你本机的 Chrome、Edge 或 Chromium。密码与登录凭证不搬进
-                Kuplo，遇到登录或验证时由你亲自完成。
-              </p>
-            </div>
-            <div class="privacy-cell">
-              <h3>自带你的 DeepSeek API 密钥</h3>
-              <p>
-                模型推理使用你自己的 DeepSeek API 密钥，保存在这台 Mac 的 Kuplo
-                里。密钥尚未保存时，值班不会启动。
-              </p>
-            </div>
-            <div class="privacy-cell">
-              <h3>关掉窗口不算下班</h3>
-              <p>
-                关闭主窗口后，已经开启的私信值班仍在后台运行。需要停下来时，回到应用内把值班关掉即可；升级不会覆盖本机业务资料。
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="release-section" id="macos">
-        <div class="container release-layout">
-          <div class="release-main">
-            <img
-              class="release-art"
-              src="assets/kuplo-mark.png"
-              width="72"
-              height="72"
-              alt="Kuplo"
-            />
-            <p class="section-label">准备好换一种工作节奏了吗</p>
-            <h2>下一班，<br />交给 Kuplo。</h2>
-            <p class="release-body">
-              macOS 版正在准备中。安装包开放后，<br />你可以在这里找到它。
-            </p>
-            <a
-              class="btn-solid"
-              href="https://github.com/lonzhijun/kuplo-landing/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-              >查看发布进展</a
-            >
-            <p class="release-meta">
-              Apple Silicon · macOS 13+ · 需自备 DeepSeek API 密钥
-            </p>
-          </div>
-
-          <div class="faq-col">
-            <p class="section-label">常见问题</p>
-            <div class="faq-list">
-              <details class="faq-entry" open>
-                <summary>为什么要用我自己的 DeepSeek API 密钥？</summary>
-                <p>
-                  Kuplo 使用你自己的密钥从 Mac 直连
-                  DeepSeek，模型费用由服务商计费。生成回复所需的私信和品牌资料会发送给
-                  DeepSeek 处理；本机保存不代表模型推理离线运行。
-                </p>
-              </details>
-              <details class="faq-entry">
-                <summary>支持哪些平台的网页私信？</summary>
-                <p>
-                  可以连接 Instagram、小红书等网页端收件箱。需先在本机
-                  Chrome、Edge 或 Chromium
-                  中登录；具体可用性取决于网站页面与验证要求。
-                </p>
-              </details>
-              <details class="faq-entry">
-                <summary>把 Kuplo 窗口点红叉关掉了，值班会停吗？</summary>
-                <p>
-                  不会。关闭窗口后已开启的值班仍会在后台稳步运行，避免打扰你在
-                  Mac 上处理其他工作。想要暂停，重新打开 Kuplo
-                  关掉值班开关即可。
-                </p>
-              </details>
-              <details class="faq-entry">
-                <summary>以后版本升级会覆盖我的剧本和知识库吗？</summary>
-                <p>
-                  不会。剧本、知识文档、创作者名单、私信档案与操作记录全部独立保存在本地项目目录里，应用更新不会覆盖任何业务资料。
-                </p>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="container footer-row">
-        <div class="footer-brand">
-          <a class="brand" href="#top">
-            <img
-              class="brand-mark"
-              src="assets/kuplo-mark.png"
-              width="20"
-              height="20"
-              alt="Kuplo 图标"
-              referrerpolicy="no-referrer"
-            />
-            <span class="brand-wordmark">Kuplo</span>
-          </a>
-          <span class="footer-dot" aria-hidden="true">·</span>
-          <span class="footer-copy">住在 Mac 里的私信同事</span>
-        </div>
-        <div class="footer-nav">
-          <a href="#creators">找达人</a>
-          <a href="#duty">私信值班</a>
-          <a href="#workspace">工作台</a>
-          <a href="#local-first">本机优先</a>
-          <a
-            class="footer-host"
-            href="https://github.com/lonzhijun/kuplo-landing"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-        </div>
-      </div>
-    </footer>
-    <div
-      class="lightbox"
-      id="lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lightbox-caption"
-      hidden
-    >
-      <div class="lightbox-backdrop" data-lightbox-close></div>
-      <div class="lightbox-panel">
-        <div class="lightbox-bar">
-          <p class="lightbox-caption" id="lightbox-caption"></p>
-          <button
-            class="lightbox-close"
-            type="button"
-            data-lightbox-close
-            aria-label="关闭原图预览"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4.5 4.5l9 9M13.5 4.5l-9 9"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              />
-            </svg>
-          </button>
-        </div>
-        <div class="lightbox-stage">
-          <img id="lightbox-img" alt="" referrerpolicy="no-referrer" />
-        </div>
-      </div>
+      <p class="fine">Apple Silicon · macOS 13 及以上</p>
     </div>
 
-    <script src="site.js"></script>
-  </body>
+    <div class="wrap hero-stage">
+      <figure class="window reveal">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/app/home-light.webp" width="2160" height="1350" fetchpriority="high"
+             alt="Kuplo 首页：左侧是新任务、私信、剧本、知识库、创作者；中间写着「该休息了老大，有啥活直接扔给我」，输入框里是一句找墨尔本美食博主的任务。" />
+      </figure>
+      <img class="hero-buddy" src="assets/art/lead-on.webp" width="640" height="481" alt="" aria-hidden="true" />
+      <p class="note note-hero" aria-hidden="true">
+        <svg viewBox="0 0 60 40"><path d="M56 6C40 4 18 10 8 32m0 0 1-10m-1 10 9-5" /></svg>
+        真实界面，刚装好、零数据。<br />它每次打招呼都不一样。
+      </p>
+    </div>
+
+    <div class="wrap platforms" aria-label="适用于有网页私信的网站">
+      <span class="platforms-label">任何有网页私信的地方</span>
+      <ul>
+        <li><img src="assets/art/instagram.svg" alt="" width="18" height="18" />Instagram</li>
+        <li><img src="assets/art/xiaohongshu.svg" alt="" width="18" height="18" />小红书</li>
+        <li><img src="assets/art/tiktok.svg" alt="" width="18" height="18" />TikTok</li>
+        <li><img src="assets/art/x.svg" alt="" width="18" height="18" />X</li>
+        <li class="more">LinkedIn、论坛、客服后台…</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DAY -->
+  <section class="section day" id="day">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">它的一天</p>
+        <h2 class="h2">你说一句，<br />它把剩下的跑完。</h2>
+        <p class="sec-sub">从找人到成交前的最后一句话。中间那些查主页、写第一句、记得三天后再问一下的活，它来。</p>
+      </header>
+
+      <ol class="shift">
+        <li class="reveal">
+          <time>09:30</time>
+          <div class="tile"><img src="assets/art/creators.webp" width="640" height="541" alt="Kuplo 的小人在电脑前浏览创作者头像" loading="lazy" /></div>
+          <h3>找人</h3>
+          <p>「墨尔本美食博主，粉丝 1–10 万，优先有邮箱的。」它去各平台整理候选名单，顺手找到联系方式。</p>
+        </li>
+        <li class="reveal">
+          <time>11:00</time>
+          <div class="tile"><img src="assets/art/desk-working.webp" width="640" height="619" alt="小人在电脑前打字写消息" loading="lazy" /></div>
+          <h3>写第一句</h3>
+          <p>按你的品牌资料和说话风格起草邀约。一两句话，先接住对方，不是群发腔。</p>
+        </li>
+        <li class="reveal">
+          <time>14:00</time>
+          <div class="tile"><img src="assets/art/lead-on.webp" width="640" height="481" alt="小人同时看着两块屏幕上的对话" loading="lazy" /></div>
+          <h3>回私信</h3>
+          <p>问详情、约寄样、改档期。每次回复都往剧本里的下一阶段迈一步。</p>
+        </li>
+        <li class="reveal is-key">
+          <time>16:30</time>
+          <div class="tile"><img src="assets/art/lead-handoff.webp" width="640" height="481" alt="小人转身举手，示意需要你来处理" loading="lazy" /></div>
+          <h3>交还给你</h3>
+          <p>对方要改价、发了一段看不懂的语音？它不猜，停下这一条，把来龙去脉放进「需要你处理」。</p>
+        </li>
+        <li class="reveal">
+          <time>19:00</time>
+          <div class="tile"><img src="assets/art/idle-coffee.webp" width="640" height="619" alt="小人端着咖啡等待回复" loading="lazy" /></div>
+          <h3>跟进</h3>
+          <p>三天没回的人，换个角度轻轻再问一句。到了你定的次数上限，就停。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NIGHT -->
+  <section class="night" id="night">
+    <div class="dusk" aria-hidden="true">
+      <div class="dusk-stage">
+        <p class="dusk-clock">19:00</p>
+        <p class="dusk-line">天黑了，私信还在来。</p>
+      </div>
+    </div>
+    <div class="wrap night-in">
+      <div class="night-copy">
+        <p class="kicker kicker-night">夜班</p>
+        <h2 class="display display-night"><span>你下班了，</span><span>它刚上夜班。</span></h2>
+        <p class="lede lede-night">今晚就把收件箱交给它。明早醒来，只看需要你的那几条。</p>
+        <div class="cta-row">
+          <a class="btn btn-light" href="https://github.com/lonzhijun/kuplo-landing/releases">下载 Mac 版</a>
+          <span class="fine fine-night">Apple Silicon · macOS 13 及以上</span>
+        </div>
+      </div>
+      <figure class="window window-night reveal">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/app/home-dark.webp" width="2160" height="1350" loading="lazy"
+             alt="Kuplo 深色模式首页，写着「准备收工了吗？夜班随时能开」。" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- PLAYBOOK -->
+  <section class="section playbook" id="playbook">
+    <div class="wrap pb-grid">
+      <div class="pb-copy">
+        <p class="kicker">剧本</p>
+        <h2 class="h2">照剧本办事，<br />不即兴发挥。</h2>
+        <p class="sec-sub">剧本就是几页大白话。改完，下一条私信就生效。</p>
+
+        <div class="pb-tabs" role="tablist" aria-label="剧本页面">
+          <button role="tab" type="button" aria-selected="true" aria-controls="pb-shot" data-shot="images/app/playbook-goal.webp" data-alt="剧本页面的「目标与阶段」：总目标输入框，下面是四个推进阶段。">
+            <b>目标与阶段</b><span>写下总目标和推进顺序。每次回复，都往下一阶段走一步。</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="pb-shot" data-shot="images/app/playbook-scenes.webp" data-alt="剧本页面的「场景剧本」：一份「常见情况」文档，可以新建场景。">
+            <b>场景剧本</b><span>对方说什么、我们怎么做。一个场景一段话。</span>
+          </button>
+          <button role="tab" type="button" aria-selected="false" aria-controls="pb-shot" data-shot="images/app/playbook-voice.webp" data-alt="剧本页面的「说话风格」：设置身份、自称、称呼和语气，右侧是助手读到的规则。">
+            <b>说话风格</b><span>自称「我们」还是一个名字，温暖还是简洁，回复用什么语言。</span>
+          </button>
+        </div>
+      </div>
+
+      <figure class="window window-tilt reveal">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img id="pb-shot" role="tabpanel" src="images/app/playbook-goal.webp" width="1800" height="1359" loading="lazy"
+             alt="剧本页面的「目标与阶段」：总目标输入框，下面是四个推进阶段。" />
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <p class="pb-sample-label">新装好就自带的「常见情况」，节选：</p>
+      <div class="pb-sample">
+        <article class="reveal">
+          <h4>对方犹豫，说「我考虑一下」</h4>
+          <p>不催。给一个让决定更容易的信息，约一个合适的时间再聊。</p>
+        </article>
+        <article class="reveal">
+          <h4>明确拒绝</h4>
+          <p>礼貌收尾，祝对方顺利，记为目标结束，不再跟进。</p>
+        </article>
+        <article class="reveal">
+          <h4>问价格、条款、时间</h4>
+          <p>知识库里有就直接答；没有就说「我确认一下再告诉你」，交给你。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOFF -->
+  <section class="section handoff" id="handoff">
+    <div class="wrap ho-grid">
+      <div class="ho-art reveal">
+        <img src="assets/art/handoff.webp" width="640" height="571" alt="小人转过身，把一张纸递给你" loading="lazy" />
+      </div>
+      <div class="ho-copy">
+        <p class="kicker">交还给你</p>
+        <h2 class="h2">拿不准的事，<br />它不猜。</h2>
+        <p class="sec-sub">遇到这些情况，它不回那一条，把它放进「需要你处理」。其他对话照常进行。</p>
+        <ul class="ticks">
+          <li>你在剧本里写了「这种交给我」的</li>
+          <li>要用到知识库里没有、又关键的事实，不能编</li>
+          <li>涉及钱的实际操作：退款、赔偿、收款信息、改价</li>
+          <li>对方投诉、情绪激动</li>
+          <li>对方认真地问：「你是不是 AI？」</li>
+          <li>只有图片、语音、视频，看不懂</li>
+          <li>登录页、验证码、「确认是你本人」，从不尝试绕过</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <figure class="window window-wide reveal">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/app/needs-you.webp" width="2160" height="675" loading="lazy"
+             alt="Kuplo「需要你处理」页面，写着「别担心。一切正常！」，已回复、跟进中、已达成都是 0。" />
+      </figure>
+      <p class="caption">没什么要你处理的时候，它长这样。</p>
+    </div>
+  </section>
+
+  <!-- LOCAL -->
+  <section class="section local" id="local">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">在你的 Mac 上</p>
+        <h2 class="h2">浏览器还是你那个，<br />资料还在你这儿。</h2>
+      </header>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-art"><img src="assets/art/all-clear.webp" width="640" height="510" alt="" loading="lazy" /></div>
+          <h3>用你已经登录的浏览器</h3>
+          <p>直接用本机的 Chrome、Edge 或 Chromium。不要你的密码，登录态留在原网站。它在做什么，打开窗口就看得见。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><img src="assets/art/library.webp" width="640" height="501" alt="" loading="lazy" /></div>
+          <h3>知识库，就是几份文档</h3>
+          <p>寄样政策、报价底线、品牌介绍，写成文档放进来。回复时引用；里面没有的关键事实，它不编。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-art"><img src="assets/art/lead-rest.webp" width="640" height="481" alt="" loading="lazy" /></div>
+          <h3>资料存在本机</h3>
+          <p>任务、剧本、知识库、创作者名单都存在这台 Mac 上。生成回复时，相关内容通过你自己的 DeepSeek API 密钥发出，不经过我们的服务器。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq-grid">
+      <header>
+        <p class="kicker">问答</p>
+        <h2 class="h2">开始之前，<br />你可能想问。</h2>
+      </header>
+      <div class="qa">
+        <details>
+          <summary>它会不会乱回？</summary>
+          <p>它只按剧本和知识库回复，宁短勿长，一条通常一两句。拿不准的情况交回给你。刚开始用，你也可以在值班设置里只让它回指定的对象。</p>
+        </details>
+        <details>
+          <summary>我需要准备什么？</summary>
+          <p>一台 Apple Silicon 的 Mac（macOS 13 及以上）、本机装好的 Chrome / Edge / Chromium、你的私信收件箱网址，以及一把 DeepSeek API 密钥。第一次打开时，会有三步引导：连接浏览器、搭建收件箱、品牌与剧本。</p>
+        </details>
+        <details>
+          <summary>支持哪些平台？</summary>
+          <p>只要是网页上的私信就行：Instagram、小红书、TikTok、X、LinkedIn、论坛、客服后台……它用浏览器读和回，跟你自己操作是同一个网页。</p>
+        </details>
+        <details>
+          <summary>对方问「你是不是机器人」怎么办？</summary>
+          <p>它不会撒谎糊弄过去。如果对方是认真在问，这条会交回给你，由你决定怎么回答。</p>
+        </details>
+        <details>
+          <summary>我的数据去哪了？</summary>
+          <p>任务、剧本、知识库和创作者名单都保存在你的 Mac 上。只有生成回复需要的那部分对话和资料，会通过你自己的 API 密钥发送给 DeepSeek 处理。</p>
+        </details>
+        <details>
+          <summary>我下班了，它还在干活吗？</summary>
+          <p>只要 Mac 开着、值班开着，它就继续按剧本回复和跟进。第二天早上，打开「需要你处理」看看它留给你的就行。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="./"><img src="assets/kuplo-mark.svg" width="28" height="31" alt="" /><span>Kuplo</span></a>
+      <p>住在你 Mac 上的私信同事。</p>
+      <a class="btn btn-dark btn-sm" href="https://github.com/lonzhijun/kuplo-landing/releases">下载 Mac 版</a>
+    </div>
+    <nav class="foot-cols" aria-label="页脚导航">
+      <div>
+        <h4>页面</h4>
+        <a href="#day">它的一天</a>
+        <a href="#night">夜班</a>
+        <a href="#playbook">剧本</a>
+        <a href="#handoff">交还给你</a>
+        <a href="#local">本机</a>
+        <a href="#faq">问答</a>
+      </div>
+      <div>
+        <h4>下载</h4>
+        <a href="https://github.com/lonzhijun/kuplo-landing/releases">Releases</a>
+        <a href="https://github.com/lonzhijun/kuplo-landing">GitHub</a>
+      </div>
+      <div>
+        <h4>系统要求</h4>
+        <p>Apple Silicon</p>
+        <p>macOS 13 及以上</p>
+        <p>Chrome / Edge / Chromium</p>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Kuplo. 保留所有权利。</span>
+    <span>插画与界面均来自 Kuplo 应用本身</span>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+</body>
 </html>

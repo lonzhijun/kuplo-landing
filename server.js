@@ -24,7 +24,6 @@ app.use((req, res, next) => {
 
 app.use('/assets', express.static(path.join(ROOT, 'assets'), { maxAge: '7d' }));
 app.use('/images', express.static(path.join(ROOT, 'images'), { maxAge: '7d' }));
-app.use('/src/assets/images', express.static(path.join(ROOT, 'src', 'assets', 'images'), { maxAge: '7d' }));
 
 app.get('/', (_req, res) => {
   res.sendFile(path.join(ROOT, 'index.html'));
