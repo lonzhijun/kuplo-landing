@@ -13,6 +13,8 @@
       meta_next_desc: "现在它照着你写的规则办事；接下来，它要学会从你的纠正中长出 SOP，并把 SOP 与本机技能做成可复用的能力。",
       meta_about_title: "关于我 · Kuplo",
       meta_about_desc: "为什么做 Kuplo，以及背后在做这件事的人。",
+      meta_download_title: "下载 Mac 版 · Kuplo",
+      meta_download_desc: "下载 Kuplo Mac 版（Apple Silicon · macOS 13 及以上），查看安装与首次打开说明。",
       og_desc: "住在你 Mac 上的私信同事。照你的剧本回复、跟进，拿不准的交回给你。",
       skip: "跳到正文",
       brand_home: "Kuplo 首页",
@@ -218,7 +220,7 @@
       // About page
       ab_kicker: "关于我",
       ab_h: "为什么做 Kuplo。",
-      ab_byline: "龙致君 · 之前在澳洲做电商与海外博主运营，现在自己写工具减少一线重复劳动。",
+      ab_byline: "我是龙致君",
       ab_p1: "做 Kuplo 的原因很简单：我做过相关运营，每天回私信、跟进、反复沟通实在太烦了，所以直接做了个工具替自己干这部分活。",
       ab_p2: "思路受 NotebookLM 启发：只照你放进去的剧本和资料回答，有据可查；执行上用 Playwright 直接复用你本机浏览器的登录态，不用交密码也不上云，拿不准的就停下来交给你处理。",
       ab_p3: "目前是我一个人在做、自己也在用。有想法或问题，欢迎直接到 GitHub 留言，或者通过下面方式找到我！",
@@ -231,6 +233,32 @@
       ab_m2_v: "前往 GitHub Releases 下载",
       ab_m3_k: "问题与建议",
       ab_m3_v: "在 GitHub Issues 留言",
+
+      // Download page
+      dl_kicker: "下载 Mac 版",
+      dl_h: "下载 Kuplo。",
+      dl_sub: "Apple Silicon Mac 专用安装包（v0.1.0）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。",
+      dl_btn: "下载 Kuplo-0.1.0-macOS-arm64.dmg",
+      dl_auto_note: "正在为你开始下载……如果没有自动开始，点击上方按钮即可重新下载。",
+      dl_guide_label: "安装与首次打开",
+      dl_s1_t: "拖进「应用程序」",
+      dl_s1_p: "打开下载好的 Kuplo-0.1.0-macOS-arm64.dmg，把 Kuplo 拖进 Applications 文件夹即可完成安装。",
+      dl_s2_t: "首次打开需允许一次",
+      dl_s2_p: "公开测试版目前暂未申请苹果开发者公证，第一次双击时 macOS 会弹出无法验证提示。打开「系统设置 → 隐私与安全性」，拉到最下方点击「仍要打开」即可，之后不会再提示。",
+      dl_s2_tip: "如果系统提示「已损坏」或无法打开，在终端运行这一行即可解除隔离属性：",
+      dl_copy: "复制",
+      dl_copied: "已复制",
+      dl_s3_t: "三步开始值班",
+      dl_s3_p: "打开 Kuplo 后按引导完成三步：连接你本机的 Chrome / Edge / Chromium、填入私信收件箱网址、配置你的 DeepSeek API 密钥。",
+      dl_m1_k: "当前版本",
+      dl_m2_k: "系统要求",
+      dl_m2_v: "macOS 13 (Ventura) 及以上 · M1 / M2 / M3 / M4",
+      dl_m3_k: "需要准备",
+      dl_m3_v: "Chrome / Edge / Chromium · DeepSeek API 密钥",
+      dl_m4_k: "历史版本",
+      dl_m5_k: "安装遇到问题",
+      dl_foot_prompt: "想先了解它在你本机怎么跑？",
+      dl_foot_cta: "看看技术原理 →",
 
       // How It Works page
       tc_kicker: "技术原理",
@@ -345,6 +373,8 @@
       meta_next_desc: "Today Kuplo follows your rules. Next, it learns to draft SOP patches from your edits, share evaluated playbooks, and plug in local skills.",
       meta_about_title: "About · Kuplo",
       meta_about_desc: "Why I built Kuplo, and the principles behind it.",
+      meta_download_title: "Download for Mac · Kuplo",
+      meta_download_desc: "Download Kuplo for Apple Silicon Macs (macOS 13+) with first-launch installation steps.",
       og_desc: "The DM colleague that lives on your Mac. Replies and follows up by your playbook, and hands back anything uncertain.",
       skip: "Skip to content",
       brand_home: "Kuplo Home",
@@ -550,7 +580,7 @@
       // About page
       ab_kicker: "About",
       ab_h: "Why I built Kuplo.",
-      ab_byline: "Long Zhijun · Former e-commerce & creator ops in Australia, now building tools to cut repetitive frontline work.",
+      ab_byline: "I’m Long Zhijun.",
       ab_p1: "The reason I built Kuplo is simple: I’ve done operations work myself, and replying to DMs, following up, and repeating the same back-and-forth every day got genuinely annoying—so I built a tool to handle that part for me.",
       ab_p2: "The idea was inspired by NotebookLM: reply strictly from the playbooks and docs you put in, grounded in real sources. On the execution side, it uses Playwright to reuse your local browser’s signed-in session—no passwords handed over, nothing sent to the cloud—and stops to hand off whenever it’s unsure.",
       ab_p3: "Right now I build and use it myself. If you have ideas or run into issues, feel free to leave a note on GitHub or reach out below!",
@@ -563,6 +593,32 @@
       ab_m2_v: "Download on GitHub Releases",
       ab_m3_k: "Feedback",
       ab_m3_v: "Leave a note on GitHub Issues",
+
+      // Download page
+      dl_kicker: "Download for Mac",
+      dl_h: "Download Kuplo.",
+      dl_sub: "Built for Apple Silicon Macs (v0.1.0). Install Kuplo locally and start running shifts with the browser you’re already signed into.",
+      dl_btn: "Download Kuplo-0.1.0-macOS-arm64.dmg",
+      dl_auto_note: "Your download is starting… If it didn’t begin automatically, click the button above.",
+      dl_guide_label: "Install & first launch",
+      dl_s1_t: "Drag into Applications",
+      dl_s1_p: "Open Kuplo-0.1.0-macOS-arm64.dmg and drag Kuplo into your Applications folder.",
+      dl_s2_t: "Allow once on first launch",
+      dl_s2_p: "This public preview isn’t Apple-notarized yet, so macOS will show an unverified developer warning the first time you open it. Open System Settings → Privacy & Security, scroll to the bottom, and click “Open Anyway”. You only need to do this once.",
+      dl_s2_tip: "If macOS says the app is damaged or can’t be opened, run this line in Terminal to clear the quarantine flag:",
+      dl_copy: "Copy",
+      dl_copied: "Copied",
+      dl_s3_t: "Start your shift in 3 steps",
+      dl_s3_p: "Launch Kuplo and follow the 3-step setup: connect your local Chrome / Edge / Chromium, paste your DM inbox URL, and add your DeepSeek API key.",
+      dl_m1_k: "Version",
+      dl_m2_k: "System",
+      dl_m2_v: "macOS 13 (Ventura) or later · M1 / M2 / M3 / M4",
+      dl_m3_k: "Requirements",
+      dl_m3_v: "Chrome / Edge / Chromium · DeepSeek API key",
+      dl_m4_k: "All releases",
+      dl_m5_k: "Need help?",
+      dl_foot_prompt: "Want to see how it runs locally first?",
+      dl_foot_cta: "Read how it works →",
 
       // How It Works page
       tc_kicker: "How it works",
@@ -812,6 +868,60 @@
 
   // apply detected language immediately
   applyLang(currentLang, false);
+
+  // download page: auto-start when navigated via ?auto=1 & copy helper
+  if (pageKey === "download") {
+    const dlLink = document.getElementById("dl-direct");
+    const dlStatus = document.getElementById("dl-status");
+    try {
+      const url = new URL(location.href);
+      if (url.searchParams.get("auto") === "1" && dlLink && dlLink.href) {
+        if (dlStatus) dlStatus.hidden = false;
+        url.searchParams.delete("auto");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+        window.setTimeout(() => {
+          const a = document.createElement("a");
+          a.href = dlLink.href;
+          a.setAttribute("download", "");
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }, 450);
+      }
+    } catch (_e) {}
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      let timer = null;
+      btn.addEventListener("click", () => {
+        const text = btn.dataset.copy || "";
+        const markCopied = () => {
+          btn.classList.add("is-copied");
+          btn.textContent = DICT[currentLang].dl_copied;
+          if (timer) window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            btn.classList.remove("is-copied");
+            btn.textContent = DICT[currentLang].dl_copy;
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+        } else {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            markCopied();
+          } catch (_e) {}
+        }
+      });
+    });
+  }
 
   // dusk: as you scroll past 19:00 the page fades to night
   const dusk = document.querySelector(".dusk");

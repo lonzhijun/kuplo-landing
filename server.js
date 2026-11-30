@@ -12,6 +12,7 @@ const PUBLIC_ROOT_FILES = new Set([
   '/changelog.html',
   '/next.html',
   '/about.html',
+  '/download.html',
   '/styles.css',
   '/site.js',
   '/favicon.svg',
@@ -26,6 +27,7 @@ const CLEAN_ROUTES = {
   '/changelog': 'changelog.html',
   '/next': 'next.html',
   '/about': 'about.html',
+  '/download': 'download.html',
 };
 
 app.use((req, res, next) => {
