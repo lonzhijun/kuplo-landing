@@ -239,12 +239,12 @@
       // Download page
       dl_kicker: "下载 Mac 版",
       dl_h: "下载 Kuplo。",
-      dl_sub: "Apple Silicon Mac 专用安装包（v0.1.0 · MIT 开源）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。",
-      dl_btn: "下载 Kuplo-0.1.0-macOS-arm64.dmg",
+      dl_sub: "Apple Silicon Mac 专用安装包（最新版 · MIT 开源）。把 Kuplo 装到本机，用你已经登录的浏览器开始值班。",
+      dl_btn: "下载最新版 DMG",
       dl_auto_note: "正在为你开始下载……如果没有自动开始，点击上方按钮即可重新下载。",
       dl_guide_label: "安装与首次打开",
       dl_s1_t: "拖进「应用程序」",
-      dl_s1_p: "打开下载好的 Kuplo-0.1.0-macOS-arm64.dmg，把 Kuplo 拖进 Applications 文件夹即可完成安装。",
+      dl_s1_p: "打开下载好的 DMG，把 Kuplo 拖进 Applications 文件夹即可完成安装。",
       dl_s2_t: "首次打开需允许一次",
       dl_s2_p: "公开测试版目前暂未申请苹果开发者公证，第一次双击时 macOS 会弹出无法验证提示。打开「系统设置 → 隐私与安全性」，拉到最下方点击「仍要打开」即可，之后不会再提示。",
       dl_s2_tip: "如果系统提示「已损坏」或无法打开，在终端运行这一行即可解除隔离属性：",
@@ -603,12 +603,12 @@
       // Download page
       dl_kicker: "Download for Mac",
       dl_h: "Download Kuplo.",
-      dl_sub: "Built for Apple Silicon Macs (v0.1.0 · MIT open source). Install Kuplo locally and start running shifts with the browser you’re already signed into.",
-      dl_btn: "Download Kuplo-0.1.0-macOS-arm64.dmg",
+      dl_sub: "Built for Apple Silicon Macs (latest release · MIT open source). Install Kuplo locally and start running shifts with the browser you’re already signed into.",
+      dl_btn: "Download the latest DMG",
       dl_auto_note: "Your download is starting… If it didn’t begin automatically, click the button above.",
       dl_guide_label: "Install & first launch",
       dl_s1_t: "Drag into Applications",
-      dl_s1_p: "Open Kuplo-0.1.0-macOS-arm64.dmg and drag Kuplo into your Applications folder.",
+      dl_s1_p: "Open the downloaded DMG and drag Kuplo into your Applications folder.",
       dl_s2_t: "Allow once on first launch",
       dl_s2_p: "This public preview isn’t Apple-notarized yet, so macOS will show an unverified developer warning the first time you open it. Open System Settings → Privacy & Security, scroll to the bottom, and click “Open Anyway”. You only need to do this once.",
       dl_s2_tip: "If macOS says the app is damaged or can’t be opened, run this line in Terminal to clear the quarantine flag:",
@@ -881,23 +881,44 @@
   if (pageKey === "download") {
     const dlLink = document.getElementById("dl-direct");
     const dlStatus = document.getElementById("dl-status");
-    try {
-      const url = new URL(location.href);
-      if (url.searchParams.get("auto") === "1" && dlLink && dlLink.href) {
-        if (dlStatus) dlStatus.hidden = false;
-        url.searchParams.delete("auto");
-        history.replaceState(null, "", url.pathname + url.search + url.hash);
-        window.setTimeout(() => {
-          const a = document.createElement("a");
-          a.href = dlLink.href;
-          a.setAttribute("download", "");
-          a.style.display = "none";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }, 450);
-      }
-    } catch (_e) {}
+    const dlVersion = document.getElementById("dl-version");
+    const RELEASE_PAGE = "https://github.com/lonzhijun/Kuplo/releases/latest";
+
+    // Keep the button on the newest release; upgrade it to a direct DMG link when the API answers.
+    const useLatestRelease = async () => {
+      try {
+        const res = await fetch("https://api.github.com/repos/lonzhijun/Kuplo/releases/latest", {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) return;
+        const rel = await res.json();
+        const dmg = (rel.assets || []).find((a) => /-macOS-arm64\.dmg$/i.test(a.name || ""));
+        if (dmg && dlLink) dlLink.href = dmg.browser_download_url;
+        if (dlVersion && rel.tag_name) dlVersion.textContent = `${rel.tag_name} · Apple Silicon (arm64)`;
+        if (!dmg && dlLink) dlLink.href = RELEASE_PAGE;
+      } catch (_e) {}
+    };
+
+    (async () => {
+      await useLatestRelease();
+      try {
+        const url = new URL(location.href);
+        if (url.searchParams.get("auto") === "1" && dlLink && dlLink.href) {
+          if (dlStatus) dlStatus.hidden = false;
+          url.searchParams.delete("auto");
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+          window.setTimeout(() => {
+            const a = document.createElement("a");
+            a.href = dlLink.href;
+            a.setAttribute("download", "");
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }, 450);
+        }
+      } catch (_e) {}
+    })();
 
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       let timer = null;
