@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>技术原理 · Kuplo</title>
-<meta name="description" content="Kuplo 不在云上，就在你的电脑里跑。了解它的本地进程结构、六步私信流水线、五道发送校验，以及我们诚实写明的边界。" />
+<meta name="description" content="了解 Kuplo 怎样读取网页私信、使用 DeepSeek 起草回复，以及哪些情况需要你确认。" />
 <link rel="canonical" href="https://kuplo.app/how-it-works" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://kuplo.app/how-it-works" />
 <meta property="og:title" content="技术原理 · Kuplo" />
-<meta property="og:description" content="Kuplo 不在云上，就在你的电脑里跑。了解它的本地架构、六步流水线、五道发送校验和边界。" />
+<meta property="og:description" content="了解 Kuplo 怎样读取网页私信、使用 DeepSeek 起草回复，以及哪些情况需要你确认。" />
 <meta property="og:image" content="https://kuplo.app/assets/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=dark1" />
+<link rel="stylesheet" href="styles.css?v=plain36" />
 
 <script>
 (() => {
@@ -51,9 +51,9 @@
       <span>Kuplo</span>
     </a>
     <nav class="nav-links" aria-label="主导航" data-i18n-aria="nav_main">
-      <a href="how-it-works.html" aria-current="page" data-i18n="nav_tech">技术原理</a>
+      <a href="how-it-works.html" aria-current="page" data-i18n="nav_tech">工作原理</a>
       <a href="changelog.html" data-i18n="nav_changelog">更新日志</a>
-      <a href="next.html" data-i18n="nav_next">接下来</a>
+      <a href="next.html" data-i18n="nav_next">开发计划</a>
       <a class="gh-link" href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">
         <svg class="gh-ico" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub</span>
@@ -69,9 +69,9 @@
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="移动端导航" data-i18n-aria="nav_mobile" hidden>
-    <a href="how-it-works.html" aria-current="page" data-i18n="nav_tech">技术原理</a>
+    <a href="how-it-works.html" aria-current="page" data-i18n="nav_tech">工作原理</a>
     <a href="changelog.html" data-i18n="nav_changelog">更新日志</a>
-    <a href="next.html" data-i18n="nav_next">接下来</a>
+    <a href="next.html" data-i18n="nav_next">开发计划</a>
     <a class="gh-link" href="https://github.com/lonzhijun/Kuplo" target="_blank" rel="noopener noreferrer">
       <svg class="gh-ico" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       <span>GitHub</span>
@@ -84,8 +84,8 @@
   <div class="wrap sub-wrap">
     <header class="sub-head">
       <p class="kicker" data-i18n="tc_kicker">技术原理</p>
-      <h1 class="h2" data-i18n="tc_h">它不在云上，就在你的电脑里跑。</h1>
-      <p class="lede" data-i18n="tc_sub">Kuplo 由本机的界面、本地服务、执行引擎，加上你已经装好的 Chrome 系浏览器组成。任务、剧本、知识库和对话档案全部留在这台 Mac 上；模型只负责读懂当下这一句，再帮你起草回复。</p>
+      <h1 class="h2" data-i18n="tc_h">Kuplo 怎么读写你的私信？</h1>
+      <p class="lede" data-i18n="tc_sub">Kuplo 在你的 Mac 上打开已登录的网页收件箱，读取对话，再把回复需要的内容发给 DeepSeek。启用自动回复后，它会在原网页里发送消息。</p>
       <p class="spec-line" data-i18n="tc_stack">macOS · 本地服务（仅监听 127.0.0.1）· DeepSeek Harness · Playwright · 你的 Chrome / Edge / Chromium</p>
     </header>
 
@@ -330,16 +330,16 @@
   <div class="wrap foot-top">
     <div class="foot-brand">
       <a class="brand" href="./"><img src="assets/kuplo-mark.svg?v=cat35" width="30" height="30" alt="" /><span>Kuplo</span></a>
-      <p data-i18n="foot_tag">住在你 Mac 上的私信同事。</p>
+      <p data-i18n="foot_tag">在 Mac 上找创作者、发邀约、跟进私信。</p>
       <a class="btn btn-dark btn-sm" href="download.html?auto=1" data-i18n="cta_download">下载 Mac 版</a>
     </div>
     <nav class="foot-cols" aria-label="页脚导航" data-i18n-aria="foot_nav_aria">
       <div>
         <h4 data-i18n="foot_col1">页面</h4>
         <a href="./" data-i18n="nav_home">首页</a>
-        <a href="how-it-works.html" data-i18n="nav_tech">技术原理</a>
+        <a href="how-it-works.html" data-i18n="nav_tech">工作原理</a>
         <a href="changelog.html" data-i18n="nav_changelog">更新日志</a>
-        <a href="next.html" data-i18n="nav_next">接下来</a>
+        <a href="next.html" data-i18n="nav_next">开发计划</a>
         <a href="about.html" data-i18n="nav_about">关于我</a>
         <a href="./#faq" data-i18n="nav_faq">问答</a>
       </div>
@@ -362,9 +362,9 @@
   </div>
   <div class="wrap foot-bottom">
     <span data-i18n="foot_copy">© 2026 Kuplo · MIT 协议开源</span>
-    <span data-i18n="foot_note">插画与界面均来自 Kuplo 应用本身</span>
+    <span data-i18n="foot_note">页面中的对话为示例。</span>
   </div>
 </footer>
-<script src="site.js?v=rel35"></script>
+<script src="site.js?v=plain36"></script>
 </body>
 </html>

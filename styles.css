@@ -172,11 +172,6 @@ ul, ol { padding: 0; list-style: none; }
 .window-bar i { width: 11px; height: 11px; border-radius: 50%; background: #e0e0dd; }
 .window img { width: 100%; }
 .hero-stage .window { max-width: 1120px; margin: 0 auto; }
-.hero-buddy {
-  position: absolute; right: calc(var(--gutter) - 26px); top: -118px; width: clamp(150px, 19vw, 250px);
-  pointer-events: none;
-}
-.hero-buddy img { width: 100%; mix-blend-mode: multiply; }
 
 .platforms { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 28px; padding-top: 44px; padding-bottom: 8px; }
 .platforms-label { font-size: 13px; color: var(--text-3); }
@@ -359,7 +354,6 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
-  .hero-buddy { top: -84px; }
 }
 @media (max-width: 960px) {
   .nav-in { display: flex; }
@@ -389,7 +383,6 @@ ul, ol { padding: 0; list-style: none; }
   .br-sm { display: inline; }
   .nav-actions { gap: 4px; }
   .nav .btn-sm { padding: 0 12px; font-size: 13px; }
-  .hero-buddy { width: 120px; top: -64px; right: 4px; }
   .hero-stage { margin-top: 84px; }
   .window { border-radius: 10px; }
   .window-bar { height: 20px; padding: 0 9px; gap: 5px; }
@@ -839,13 +832,6 @@ html[lang="en"] .road-lead {
   .window:not(.window-night):not(.window-hero) img { filter: brightness(0.93) contrast(1.02); }
 
   /* Soft warm-stone matte stages keep dark-ink editorial illustrations crisp without glare or inverted faces */
-  .hero-buddy {
-    background: #dcdcd6;
-    padding: 10px 12px 6px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.76);
-  }
   .tile { background: #dcdcd6; }
   .is-key .tile, .ho-art { background: #d2ddf2; }
   .card { border: 1px solid var(--line); }
@@ -880,4 +866,30 @@ html[lang="en"] .road-lead {
   .dusk-stage { position: static; height: 60vh; }
   .tile img { transition: none; }
   .pb-tabs button::after { transition: none; }
+}
+
+/* Walk through a single creator invitation. */
+.hero { padding-top: clamp(42px, 6vw, 78px); }
+.hero .display, html[lang="en"] .hero .display { font-size: clamp(30px, 8.4vw, 82px); line-height: 1.19; }
+.hero .lede { max-width: 36em; margin: 24px auto 0; text-wrap: pretty; }
+.hero .cta-row { gap: 24px; margin-top: 26px; }
+.hero-copy > .text-link { font-size: 14px; }
+.hero-stage { margin-top: clamp(32px,4vw,56px); }
+.example, .review-example { padding-block: clamp(64px,8vw,110px); }
+.example h2, .review-example h2 { font: 500 clamp(30px,4vw,54px)/1.32 var(--serif); margin: 16px 0 32px; text-wrap: balance; }
+.example li, .review-example .wrap { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 8%; }
+.example li { padding: 36px 0; border-top: 1px solid var(--line-strong); }
+.example small { font: 500 15px var(--mono); color: var(--blue); }
+.example h3 { font-size: 23px; line-height: 1.45; margin: 8px 0; }
+.example li p, .review-example p:not(.kicker) { color: var(--text-2); line-height: 1.8; }
+.messages { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.messages blockquote { margin: 0; padding: 16px 22px; background: var(--bg-2); border-radius: 20px 20px 20px 4px; }
+.messages blockquote + blockquote { align-self: flex-end; background: var(--blue-soft); border-radius: 20px 20px 4px; }
+.review-example { background: var(--bg-2); }
+.review-example p + p { margin-top: 16px; }
+@media (max-width: 800px) {
+  .example li, .review-example .wrap { grid-template-columns: 1fr; gap: 20px; }
+  .hero .cta-row { gap: 16px; }
+  .hero .cta-row .btn { flex: none; }
+  .hero .fine { text-wrap: balance; }
 }
