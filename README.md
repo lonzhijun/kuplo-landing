@@ -21,7 +21,7 @@ python3 -m http.server 8741
 3. 输出目录填 `/`（仓库根目录）。框架预设选 None。
 4. 生产分支按你的仓库设置。自定义域名绑到 `kuplo.app`。
 
-页面里的 Open Graph 地址、规范链接和 sitemap 都指向 `https://kuplo.app/`。macOS 安装包还没有公开地址，页尾只说明 Apple Silicon、macOS 13+ 的安装包会放在那里，没有指向 404 的下载按钮。
+页面里的 Open Graph 地址、规范链接和 sitemap 都指向 `https://kuplo.app/`。首页与下载页从 lonzhijun/Kuplo 的 GitHub 最新正式发布读取版本。下载页优先匹配 Apple Silicon DMG，接口不可用时按钮指向 releases/latest。
 
 ## GitHub Pages 预览
 
@@ -37,4 +37,4 @@ python3 -m http.server 8741
 - `images/app/` 里的截图全部来自 Kuplo 0.2.19 的一个全新空白实例（`KUPLO_HOME` 指向空目录，没有任何用户数据），首页输入框里那句任务是手动输入、未发送的。只隐藏了「尚未保存模型密钥」的提示条，即配置完成后的样子。
 - 「交还给你」列出的条件、「常见情况」节选，均摘自应用新装时自带的值班手册和剧本，不是营销虚构。
 - 支持键盘操作剧本 Tab、移动端菜单，遵循减少动态效果设置；无构建步骤，继续兼容 GitHub Pages 子路径和 Cloudflare Pages。
-- 下载尚未开放正式地址，按钮指向本仓库 Releases。
+- 发布时同步核对中英文 site.js、HTML 默认文案、截图和 changelog.html。
