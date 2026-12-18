@@ -2,7 +2,7 @@
   "name": "kuplo-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "Kuplo — 留在 Mac 上的私信助手",
+  "description": "Kuplo — 给品牌和商家的 Mac 红人营销 Agent",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",

@@ -868,28 +868,87 @@ html[lang="en"] .road-lead {
   .pb-tabs button::after { transition: none; }
 }
 
-/* Walk through a single creator invitation. */
-.hero { padding-top: clamp(42px, 6vw, 78px); }
-.hero .display, html[lang="en"] .hero .display { font-size: clamp(30px, 8.4vw, 82px); line-height: 1.19; }
-.hero .lede { max-width: 36em; margin: 24px auto 0; text-wrap: pretty; }
-.hero .cta-row { gap: 24px; margin-top: 26px; }
-.hero-copy > .text-link { font-size: 14px; }
-.hero-stage { margin-top: clamp(32px,4vw,56px); }
-.example, .review-example { padding-block: clamp(64px,8vw,110px); }
-.example h2, .review-example h2 { font: 500 clamp(30px,4vw,54px)/1.32 var(--serif); margin: 16px 0 32px; text-wrap: balance; }
-.example li, .review-example .wrap { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: 8%; }
-.example li { padding: 36px 0; border-top: 1px solid var(--line-strong); }
-.example small { font: 500 15px var(--mono); color: var(--blue); }
-.example h3 { font-size: 23px; line-height: 1.45; margin: 8px 0; }
-.example li p, .review-example p:not(.kicker) { color: var(--text-2); line-height: 1.8; }
-.messages { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.messages blockquote { margin: 0; padding: 16px 22px; background: var(--bg-2); border-radius: 20px 20px 20px 4px; }
-.messages blockquote + blockquote { align-self: flex-end; background: var(--blue-soft); border-radius: 20px 20px 4px; }
-.review-example { background: var(--bg-2); }
-.review-example p + p { margin-top: 16px; }
-@media (max-width: 800px) {
-  .example li, .review-example .wrap { grid-template-columns: 1fr; gap: 20px; }
-  .hero .cta-row { gap: 16px; }
-  .hero .cta-row .btn { flex: none; }
-  .hero .fine { text-wrap: balance; }
+/* Campaign overview */
+.intro {
+  display: grid; grid-template-columns: 46% 54%; align-items: center;
+  padding-block: clamp(64px, 7.8vw, 114px);
+}
+.product-name { font-size: 21px; font-weight: 740; letter-spacing: -.04em; margin-bottom: 16px; }
+.product-name i { font: italic 1.18em var(--serif); color: var(--text-2); }
+.intro h1 { font: 700 clamp(38px, 5vw, 66px)/1.19 var(--sans); letter-spacing: -.045em; }
+.intro strong { font-weight: inherit; color: var(--blue); }
+.intro strong i { font: italic 1.24em/.96 var(--serif); }
+:lang(en) .intro h1 { font-size: clamp(35px, 4.1vw, 54px); line-height: 1.08; }
+.pitch { margin-top: 26px; font-size: clamp(16px,1.4vw,19px); max-width: 25em; color: var(--text-2); text-wrap: balance; }
+.pitch p + p { margin-top: 6px; }
+.intro .cta-row { justify-content: flex-start; margin: 30px 0 15px; gap: 24px; }
+.intro .btn, .get-app .btn { flex: none; font-size: 17px; height: 52px; padding-inline: 26px; }
+.intro .fine { color: var(--text-2); }
+.studio { position: relative; overflow: hidden; aspect-ratio: 1.82; }
+.studio img { position: absolute; width: 152%; max-width: none; left: -41.3%; top: -77%; clip-path: ellipse(38% 44% at 60% 56%); }
+.reach { display: flex; align-items: center; justify-content: space-between; gap: 32px; position: relative; padding-block: 34px; }
+.reach::before, .reach::after { content: ""; position: absolute; inset-inline: var(--gutter); height: 1px; top: 0; background: var(--line-strong); }
+.reach::after { top: auto; bottom: 0; }
+.reach p { font-size: 15px; color: var(--text-2); }
+.reach ul, .reach li { display: flex; align-items: center; }
+.reach ul { flex: 1; max-width: 820px; justify-content: space-between; }
+.reach li { gap: 9px; font-size: 20px; letter-spacing: -.035em; font-weight: 650; }
+.reach img { height: 25px; }
+main h2 { font: 650 clamp(30px,3.3vw,46px)/1.3 var(--sans); letter-spacing: -.04em; text-wrap: balance; }
+.tour, .decision, .faq, .get-app { padding-block: clamp(68px,8vw,116px); }
+.tour h2 { margin-bottom: 46px; }
+.tour .pb-tabs { margin-top: 0; }
+.tour .pb-tabs b { font-size: 20px; }
+.tour .pb-tabs span { font-size: 16px; line-height: 1.75; }
+.tour .pb-tabs [aria-selected=false] { opacity: 1; }
+.tour .pb-tabs [aria-selected=false] span { display: none; }
+.tour .pb-tabs :is([aria-selected=true],button:hover) b { color: var(--blue); }
+#pb-shot { border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); width: 100%; }
+#preview figcaption { text-align: center; margin-top: 20px; color: var(--text-2); font-size: 13px; }
+#handoff { background: var(--blue-soft); }
+.decision { display: grid; grid-template-columns: 42% 52%; gap: 6%; align-items: center; }
+.decision p, .get-app p { color: var(--text-2); margin-top: 18px; line-height: 1.85; }
+.decision a { margin-top: 20px; }
+.queue { overflow: hidden; position: relative; aspect-ratio: 1.27; border-radius: 20px; }
+.queue img { position: absolute; width: 144%; max-width: none; left: -36%; top: 0; }
+.get-app { text-align: center; border-top: 1px solid var(--line); }
+.get-app .btn { margin-block: 26px 14px; }
+.release { display: block; width: fit-content; margin: auto; font-size: 14px; color: var(--text-2); text-decoration: none; }
+.release:hover { color: var(--blue); }
+@media (prefers-color-scheme: dark) {
+  .studio { border-radius: 24px; background: #fff; }
+  .reach img:is([src$="x.svg"],[src$="tiktok.svg"]) { filter: invert(1); }
+}
+@media (max-width: 960px) {
+  .intro, .decision { grid-template-columns: 1fr; gap: 40px; }
+  .intro { text-align: center; padding-block: 52px 36px; }
+  .intro h1, :lang(en) .intro h1 { font-size: clamp(32px,9.7vw,60px); }
+  .pitch { margin: 20px auto 0; text-wrap: balance; }
+  .intro .cta-row { justify-content: center; gap: 16px; margin-top: 22px; }
+  .studio, .queue { width: min(100%,580px); margin: auto; }
+  .reach { flex-direction: column; gap: 20px; padding-block: 24px; }
+  .reach ul { flex-wrap: wrap; gap: 16px 28px; justify-content: center; }
+  .reach li { font-size: 16px; gap: 6px; }
+  .reach img, .reach svg { height: 20px; }
+  .tour h2 { margin-bottom: 28px; }
+  .tour .pb-tabs button { padding-block: 14px; }
+  .tour .pb-tabs b { font-size: 18px; }
+  .intro .fine { text-wrap: balance; }
+}
+@media (max-width: 480px) {
+  .intro .btn { height: 46px; font-size: 15px; padding-inline: 18px; }
+  .intro .text-link { font-size: 14px; }
+  .intro .fine { font-size: 12px; }
+  .pitch { text-align: left; }
+  .reach ul { gap: 14px 20px; }
+  .reach li { font-size: 14px; }
+  .tour .pb-tabs button { grid-template-columns: 20px 1fr; }
+}
+
+@media (max-width: 380px) {
+  .nav-in { gap: 6px; padding-inline: 10px; }
+  .nav-actions { gap: 0; }
+  .nav .btn-sm { padding-inline: 9px; font-size: 12px; }
+  .brand { gap: 5px; font-size: 19px; }
+  .lang-btn { padding-inline: 5px; }
 }

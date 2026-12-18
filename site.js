@@ -3,8 +3,8 @@
 
   const DICT = {
     zh: {
-      meta_home_title: "Kuplo · 在 Mac 上找创作者、发邀约、跟进私信",
-      meta_home_desc: "Kuplo 是给品牌和商家用的 Mac 私信助手。按你的要求找博主、发合作邀请、回复常见问题，遇到改价等需要你决定的事就暂停这条对话。",
+      meta_home_title: "Kuplo · 给品牌和商家的 Mac 红人营销 Agent",
+      meta_home_desc: "Kuplo 是给品牌和商家的 Mac 红人营销 Agent。它帮你策划活动、筛选红人、发出邀约，按合作目标跟进私信。遇到拿不准或需要你确认的事，它会先问你。",
       meta_tech_title: "技术原理 · Kuplo",
       meta_tech_desc: "了解 Kuplo 怎样读取网页私信、使用 DeepSeek 起草回复，以及哪些情况需要你确认。",
       meta_changelog_title: "更新日志 · Kuplo",
@@ -15,7 +15,7 @@
       meta_about_desc: "为什么做 Kuplo，以及背后在做这件事的人。",
       meta_download_title: "下载 Mac 版 · Kuplo",
       meta_download_desc: "下载 Kuplo Mac 版（Apple Silicon · macOS 13 及以上），查看安装与首次打开说明。",
-      og_desc: "在 Mac 上找创作者、发邀约、跟进私信。需要你拍板的对话排在最前面。",
+      og_desc: "给品牌和商家的 Mac 红人营销 Agent。需要你拍板的对话排在最前面。",
       skip: "跳到正文",
       brand_home: "Kuplo 首页",
       nav_main: "主导航",
@@ -31,57 +31,40 @@
       nav_about: "关于我",
       nav_faq: "问答",
       cta_download: "下载 Mac 版",
-      sys_req_inline: "适用于 Apple 芯片 Mac · macOS 13 及以上 · 需自备 DeepSeek 密钥",
-      demo: "看一个合作例子 ↓",
-      day_1_note: "Kuplo 整理候选名单，你从中选出想邀请的人。",
-      day_2_note: "你提供活动信息，Kuplo 起草邀请。开启自动发送后，消息会从你登录的网页收件箱发出。",
-      answer: "“下午两点，试喝大概一小时。”",
-      day_3_note: "如果你提供了活动时间，Kuplo 就能直接回复。对方一直没回，你可以设定隔几天再问、最多问几次。",
-      hero_l1: "找博主谈合作，",
-
-      hero_l2: "让 Kuplo 跟进私信",
-
-      hero_lede: "Kuplo 是给品牌和商家用的 Mac 私信助手。你选好想合作的博主，它就能用你已登录的账号发邀请、回答常见问题。遇到要改报价的消息，它会先问你。",
-      hero_img_alt: "在 Kuplo 新任务中输入寻找墨尔本美食创作者的要求。",
-
-      day_kicker: "合作示例",
-      day_h1: "新店开业，想请博主来试喝",
-
-      day_1_t: "告诉 Kuplo 你想找谁",
-      day_1_p: "“帮我找墨尔本的美食博主，粉丝 1 万到 10 万，最近写过咖啡店的优先。”",
-
-      day_2_t: "用你的账号发邀请",
-      day_2_p: "“你好，我们的咖啡店下周在墨尔本开业。周六下午有一场试喝，你有兴趣来吗？”",
-
-      day_3_t: "回答问题，跟进没回的邀请",
-      day_3_p: "“几点开始？”",
-
-      pb_kicker: "设置回复规则",
-      pb_h1: "哪些事能直接回，",
-      pb_h2: "哪些事要问你？",
-      pb_sub: "Kuplo 把你写给助手的回复规则叫作「剧本」。用平常说话的方式写就行。比如：",
-      pb_tabs_aria: "剧本页面",
-      pb_tab1_t: "目标与阶段",
-      pb_tab1_p: "先确认对方有没有兴趣，再约到店时间。",
-      pb_tab1_alt: "剧本页面的「目标与阶段」：总目标输入框，下面是四个推进阶段。",
-      pb_tab2_t: "场景剧本",
-      pb_tab2_p: "问时间就按活动安排回答。提到费用，先问我。",
-      pb_tab2_alt: "剧本页面的「场景剧本」：一份「常见情况」文档，可以新建场景。",
-      pb_tab3_t: "说话风格",
-      pb_tab3_p: "用对方的语言回复，一次只问一个问题。",
-      pb_tab3_alt: "剧本页面的「说话风格」：设置身份、自称、称呼和语气，右侧是助手读到的规则。",
-
-      ho_kicker: "需要你确认",
-      ho_h1: "“拍一条视频要 500 澳元，可以吗？”",
-
-      ho_sub: "假设你提前写好“报价都先问我”，Kuplo 就会暂停这条对话，把对方的原话和建议回复放进「需要你处理」。其他对话可以继续。",
-
-      ho_wide_alt: "需要你处理的对话卡片，展示对方消息和回复建议。",
-      ho_caption: "你可以确认回复，也可以告诉助手：“先问问这个价格包不包括剪辑。”",
-
+      sys_req_inline: "Apple 芯片 Mac · macOS 13+ · 需自备 DeepSeek 密钥",
+      hero_l1: "给品牌和商家的",
+      hero_l2: "红人营销",
+      hero_suffix: "Agent",
+      hero_lede: "告诉 Kuplo 你的推广目标。它帮你策划活动、找红人、发邀约，逐一跟进私信，确认合作意向和档期。",
+      hero_control: "拿不准怎么回，或需要你确认时，它会先问你。",
+      demo: "看它怎么工作 ↓",
+      hero_img_alt: "Kuplo 的私信值班工位正在写回复、安排跟进",
+      platforms: "在 18 个平台找红人",
+      tour: "从策划到跟进，Kuplo 怎么做？",
+      tour_tabs: "红人营销流程",
+      tour_note: "产品界面演示 · 使用模拟数据",
+      rules_title: "策划合作，定好目标",
+      rules_copy: "告诉 Kuplo 产品卖点和目标受众，让它帮你拟定合作方案。把目标拆成几步，从确认意向到敲定档期，每一步都可以设定完成条件。",
+      rules_alt: "在剧本里设置总目标和推进阶段",
+      search_title: "筛选适合品牌的红人",
+      search_copy: "用一句话描述你想找的人。Kuplo 按平台、地区和内容方向整理候选名单，你可以查看主页和公开联系方式，再选出想邀请的人。",
+      search_alt: "用自然语言搜索创作者，或打开高级搜索",
+      style_title: "用品牌的口吻发邀约",
+      style_copy: "写下合作条件和沟通偏好，Kuplo 帮你起草邀请。你可以先演练、看草稿，开启自动发送后再由它用你登录的账号发出。",
+      style_alt: "设置身份、称呼和说话风格",
+      office_title: "跟进私信，追踪合作进度",
+      office_copy: "有人回复，Kuplo 会根据产品资料和聊天记录接着谈。还没回的人，按你设定的间隔和次数跟进。打开值班页，就能看到多少人已达成目标。",
+      office_alt: "私信值班页显示回复、跟进和目标达成情况",
+      review_title: "什么时候需要你来决定？",
+      review_copy: "比如，对方想改期，但你还没给出可选时间。Kuplo 会暂停这段对话，把对方的原话和建议回复放在「需要你处理」里。其他对话照常跟进。",
+      review_action: "你可以直接确认，也可以告诉它下一步怎么谈。",
+      review_alt: "需要你处理的对话卡片，展示对方原话和建议回复",
+      faq_heading: "常见问题",
+      start: "用 Kuplo 策划下一次合作",
+      cost: "公测期间免订阅费，模型和付费数据服务另计。",
       faq_kicker: "开始使用前",
       faq_1_q: "Kuplo 会直接发消息吗？",
-      faq_1_a: "会。开启自动回复后，Kuplo 可以用你登录的账号发消息。第一次使用，建议先把范围限定在指定联系人，检查回复是否符合你的要求。",
+      faq_1_a: "你可以先用演练模式查看草稿。开启自动发送后，Kuplo 会通过你已登录的网页收件箱发送消息。它拿不准怎么回，或遇到你要求确认的情况时，会暂停这段对话，等你决定。",
       faq_2_q: "我需要准备什么？",
       faq_2_a: "需要 Apple Silicon Mac（macOS 13 及以上）、Chrome、Edge 或 Chromium，以及 DeepSeek 密钥。处理私信时要登录网页收件箱。找人时可按需在设置里获取并填写 TikHub、Monid、Apify 或 Modash 的密钥。",
       faq_3_q: "支持哪些平台？",
@@ -92,7 +75,7 @@
       faq_5_a: "任务、剧本和名单保存在 Mac 上。使用模型时，相关对话和资料会发给 DeepSeek。使用第三方数据源找人时，查询条件会发给你选择的服务。",
       faq_6_q: "关掉电脑还能自动回复吗？",
       faq_6_a: "不能。要持续回复，Mac 需要保持唤醒并联网，Kuplo 要开启值班，浏览器里的账号也要保持登录。",
-      foot_tag: "在 Mac 上找创作者、发邀约、跟进私信。",
+      foot_tag: "给品牌和商家的 Mac 红人营销 Agent。",
       foot_nav_aria: "页脚导航",
       foot_col1: "页面",
       foot_col2: "下载",
@@ -334,8 +317,8 @@
       tc_foot_cta: "看看接下来的计划 →"
     },
     en: {
-      meta_home_title: "Kuplo · Creator outreach and DM follow-up for Mac",
-      meta_home_desc: "Kuplo helps brands find creators, send invitations and follow up in web inboxes on Mac. Review requests such as price changes yourself.",
+      meta_home_title: "Kuplo · Influencer marketing agent for Mac",
+      meta_home_desc: "Kuplo helps brands and merchants plan campaigns, find creators and follow up in DMs on Mac. It checks with you when unsure or when you require approval.",
       meta_tech_title: "How It Works · Kuplo",
       meta_tech_desc: "Learn how Kuplo reads web inboxes, drafts replies with DeepSeek and asks you to review messages.",
       meta_changelog_title: "Changelog · Kuplo",
@@ -363,56 +346,39 @@
       nav_faq: "FAQ",
       cta_download: "Download for Mac",
       sys_req_inline: "Apple Silicon · macOS 13+ · DeepSeek API key required",
-      demo: "See an example ↓",
-      day_1_note: "Kuplo puts together a shortlist. You pick who to invite.",
-      day_2_note: "Give Kuplo the event details and it drafts the invitation. With automatic sending enabled, it sends through your signed-in web inbox.",
-      answer: "“At 2 pm. The tasting lasts about an hour.”",
-      day_3_note: "Kuplo can answer from the schedule you provided. For unanswered invites, you choose how long to wait and how many times to follow up.",
-      hero_l1: "Find creators.",
-
-      hero_l2: "Keep up with replies.",
-
-      hero_lede: "Kuplo is a Mac app for brands working with creators. Choose who to contact and it can send invitations and answer routine questions from your signed-in account. If someone asks for a different rate, it pauses for you.",
-      hero_img_alt: "A request to find Melbourne food creators in Kuplo.",
-
-      day_kicker: "Example campaign",
-      day_h1: "Inviting local creators to a café opening",
-
-      day_1_t: "Describe who you want to reach",
-      day_1_p: "“Find Melbourne food creators with 10k–100k followers, preferably people who recently covered cafés.”",
-
-      day_2_t: "Send invitations from your account",
-      day_2_p: "“Hi! Our café opens in Melbourne next week. Would you like to join us for a tasting on Saturday afternoon?”",
-
-      day_3_t: "Answer questions and follow up",
-      day_3_p: "“What time does it start?”",
-
-      pb_kicker: "Reply settings",
-      pb_h1: "What can Kuplo answer?",
-      pb_h2: "When should it ask?",
-      pb_sub: "In Kuplo, a playbook is a set of instructions for handling replies. Write them in your own words. For example:",
-      pb_tabs_aria: "Playbook views",
-      pb_tab1_t: "Goal & stages",
-      pb_tab1_p: "Ask if they’re interested before arranging a time.",
-      pb_tab1_alt: "Playbook Goal and Stages screen showing an overall goal field and four progression stages.",
-      pb_tab2_t: "Scenarios",
-      pb_tab2_p: "Use the event schedule for timing questions. Ask me about fees.",
-      pb_tab2_alt: "Playbook Scenarios screen showing a Common Scenarios document with the option to add new scenes.",
-      pb_tab3_t: "Voice & tone",
-      pb_tab3_p: "Reply in their language. Ask one question at a time.",
-      pb_tab3_alt: "Playbook Voice and Tone screen configuring identity, pronouns, style, and live assistant rules.",
-
-      ho_kicker: "Your decision",
-      ho_h1: "“My rate is A$500 per video. Does that work?”",
-
-      ho_sub: "If your rule says to check all rates with you, Kuplo pauses this conversation and shows the message and a suggested reply in your review queue. Other conversations can continue.",
-
-      ho_wide_alt: "A review card with an incoming message and a suggested reply.",
-      ho_caption: "Approve the draft or ask Kuplo to check whether editing is included.",
-
+      hero_l1: "Your Mac agent for",
+      hero_l2: "influencer marketing",
+      hero_suffix: "",
+      hero_lede: "Tell Kuplo what a successful partnership looks like for your brand or store. It helps plan your campaign, find creators, send invitations and follow up in DMs.",
+      hero_control: "If Kuplo is unsure or needs your approval, it asks before replying.",
+      demo: "Explore features ↓",
+      hero_img_alt: "Kuplo’s inbox team drafting replies and follow-ups",
+      platforms: "Find creators across 18 platforms",
+      tour: "How Kuplo runs a campaign",
+      tour_tabs: "Campaign workflow",
+      tour_note: "Product preview · Sample data",
+      rules_title: "Plan your campaign",
+      rules_copy: "Share your product and audience. Kuplo helps draft a plan. Set milestones, from gauging interest to agreeing on a date, and define what counts as done.",
+      rules_alt: "Campaign goals and stages in the playbook",
+      search_title: "Shortlist creators",
+      search_copy: "Describe the people you want to reach. Kuplo builds a shortlist by platform, location and topic. Review profiles and public contact details before choosing whom to invite.",
+      search_alt: "Creator search with natural language and advanced filters",
+      style_title: "Send invitations in your voice",
+      style_copy: "Set your terms and tone. Try a dry run to review drafts, then enable automatic sending to reach creators from your signed-in account.",
+      style_alt: "Voice and identity settings",
+      office_title: "Follow up and track outcomes",
+      office_copy: "Kuplo uses your product information and conversation history to reply. You set the timing and limit for reminders. Check the inbox dashboard to see how many conversations reached your goal.",
+      office_alt: "Inbox showing replies, follow-ups and goals reached",
+      review_title: "When does Kuplo ask you?",
+      review_copy: "Say a creator wants to reschedule and Kuplo doesn’t know your availability. It pauses that conversation and shows you the original message and a suggested reply. Other conversations keep moving.",
+      review_action: "Approve the reply or tell Kuplo what to do next.",
+      review_alt: "Review card with the original message and a suggested reply",
+      faq_heading: "FAQ",
+      start: "Start your next campaign on Mac",
+      cost: "No subscription during beta. Model usage and paid data services are billed separately.",
       faq_kicker: "Before you start",
       faq_1_q: "Will Kuplo send messages on my behalf?",
-      faq_1_a: "Yes. When automatic replies are on, Kuplo can send from your signed-in account. Start with selected contacts and check the replies before expanding access.",
+      faq_1_a: "Use dry run mode to preview drafts. With automatic sending enabled, Kuplo sends through your signed-in web inbox. It pauses a conversation if it is unsure how to respond or your rules require approval.",
       faq_2_q: "What do I need to get started?",
       faq_2_a: "Use an Apple Silicon Mac with macOS 13 or later, Chrome, Edge or Chromium, and a DeepSeek key. Sign in to your web inbox for DMs. For creator data, Settings links to TikHub, Monid, Apify and Modash for optional keys.",
       faq_3_q: "Which platforms are supported?",
@@ -423,7 +389,7 @@
       faq_5_a: "Tasks, playbooks and lists stay on your Mac. DeepSeek receives relevant context for model requests. External creator searches send query details to the provider you choose.",
       faq_6_q: "Can Kuplo reply when my Mac is off?",
       faq_6_a: "No. Keep your Mac awake and online, leave Kuplo on duty and stay signed in to your web inbox.",
-      foot_tag: "Creator outreach and DM follow-up for Mac.",
+      foot_tag: "An influencer marketing agent for brands and merchants on Mac.",
       foot_nav_aria: "Footer navigation",
       foot_col1: "Pages",
       foot_col2: "Download",
@@ -785,15 +751,10 @@
       t.setAttribute("aria-selected", String(on));
       t.tabIndex = on ? 0 : -1;
     });
-    if (!shot || shot.getAttribute("src") === tab.dataset.shot) return;
-    shot.classList.add("is-swapping");
-    const next = new Image();
-    next.onload = () => {
-      shot.src = tab.dataset.shot;
-      shot.alt = tab.dataset.alt;
-      requestAnimationFrame(() => shot.classList.remove("is-swapping"));
-    };
-    next.src = tab.dataset.shot;
+    if (!shot) return;
+    shot.parentElement.setAttribute("aria-labelledby", tab.id);
+    shot.src = tab.dataset.shot;
+    shot.alt = tab.dataset.alt;
   };
   tabs.forEach((t, i) => {
     t.tabIndex = i === 0 ? 0 : -1;
